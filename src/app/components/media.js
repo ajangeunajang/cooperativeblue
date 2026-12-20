@@ -1,7 +1,7 @@
 // 메인·상세·Works 미디어 공통
 
-// '라운딩' 체크 시 모서리
-export const ROUNDED = "rounded-2xl";
+// '라운딩' 체크 시 모서리 (모바일 8px, 데스크톱 16px)
+export const ROUNDED = "rounded-lg lg:rounded-2xl";
 
 // '그림자' 체크 시 아주 은은한 그림자
 export const SHADOW = "shadow-[0_2px_16px_rgba(0,0,0,0.08)]";
