@@ -47,7 +47,9 @@ export default function Footer({ className = "", inline = false }) {
       ref={footerRef}
       className={`${className} ${inline ? "" : "absolute top-[100%] left-0 p-4"} text-[0.8rem] w-full`}
     >
-      © 2023 Cooperative Blue. All rights reserved.
+      © 2023 Cooperative Blue.
+      <br />
+      All rights reserved.
     </footer>
   );
 }
