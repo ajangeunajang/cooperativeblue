@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from "../components/footer";
 import LazyVideo from "../components/lazyVideo";
-import { ROUNDED } from "../components/rounded";
+import { ROUNDED } from "../components/media";
 import { CATEGORY_LABELS, getProjects } from "../data/projects";
 
 export const metadata = {

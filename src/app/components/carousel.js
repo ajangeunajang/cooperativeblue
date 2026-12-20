@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import LazyVideo from "./lazyVideo";
-import { ROUNDED } from "./rounded";
+import { FIT_BOX, fitMedia } from "./media";
 
 export default function Carousel({ className, projects }) {
   // 프로젝트 하나 = 캐러셀 한 화면
@@ -56,40 +56,42 @@ export default function Carousel({ className, projects }) {
           key={pageIndex}
           className="relative w-full h-screen flex snap-center flex-col"
         >
-          {page.map(({ type, url: src, poster, width, height, rounded, small }, index) => (
-            // 기본: 화면 가득(위쪽 정렬), 'small': 로고에 가려지지 않게 75% 크기로 가운데
-            <div
-              key={index}
-              className={`absolute inset-0 flex justify-center transition-opacity ease-in-out ${
-                small ? "items-center" : "items-start p-4"
-              } ${index === currentIndices[pageIndex] ? "opacity-100" : "opacity-0"}`}
-            >
-              {/* 미디어는 실제 비율대로 상자 안에 맞춤 → 라운딩이 보이는 모서리에 적용됨 */}
+          {page.map((m, index) => {
+            const { type, url: src, poster, small } = m;
+            const fit = fitMedia(m, small ? "object-center" : "object-top");
+            return (
+              // 기본: 화면 가득(위쪽 정렬), 'small': 로고에 가려지지 않게 75% 크기로 가운데
               <div
-                className={`flex justify-center ${
-                  small ? "w-3/4 h-3/4 items-center" : "w-full h-full items-start"
-                }`}
+                key={index}
+                className={`absolute inset-0 flex justify-center transition-opacity ease-in-out ${
+                  small ? "items-center" : "items-start p-4"
+                } ${index === currentIndices[pageIndex] ? "opacity-100" : "opacity-0"}`}
               >
-                {type === "video" ? (
-                  <LazyVideo
-                    className={`max-w-full max-h-full ${rounded ? ROUNDED : ""}`}
-                    src={src}
-                    poster={poster}
-                    active={index === currentIndices[pageIndex]}
-                  />
-                ) : (
-                  <Image
-                    src={src}
-                    width={width ?? 0}
-                    height={height ?? 0}
-                    sizes={small ? "75vw" : "100vw"}
-                    alt={`${projects[pageIndex].title} ${index + 1}`}
-                    className={`w-auto h-auto max-w-full max-h-full ${rounded ? ROUNDED : ""}`}
-                  />
-                )}
+                <div
+                  style={FIT_BOX}
+                  className={`flex justify-center ${small ? "w-3/4 h-3/4 items-center" : "w-full h-full items-start"}`}
+                >
+                  {type === "video" ? (
+                    <LazyVideo
+                      {...fit}
+                      src={src}
+                      poster={poster}
+                      active={index === currentIndices[pageIndex]}
+                    />
+                  ) : (
+                    <Image
+                      {...fit}
+                      src={src}
+                      width={m.width}
+                      height={m.height}
+                      sizes={small ? "75vw" : "100vw"}
+                      alt={`${projects[pageIndex].title} ${index + 1}`}
+                    />
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
 
           {/* 이전/다음 버튼 */}
           <button
