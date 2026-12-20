@@ -59,7 +59,7 @@ export default function Carousel({ className, projects }) {
           {page.map((m, index) => {
             const { type, url: src, poster, small } = m;
             const fit = fitMedia(m, small ? "object-center" : "object-top");
-            // 크기 정보가 있으면 미디어 크기의 상자 안에 미디어 + 오른쪽 아래 번호
+            // 크기 정보가 있으면 미디어 크기의 상자 안에 미디어 + 가운데 아래 번호
             const sized = m.width && m.height;
             const mediaClass = sized ? `w-full h-full ${mediaLook(m)}` : fit.className;
             const count = page.length;
@@ -94,9 +94,9 @@ export default function Carousel({ className, projects }) {
                         alt={`${projects[pageIndex].title} ${index + 1}`}
                       />
                     )}
-                    {/* 이미지 번호: 이미지 오른쪽 아래 */}
+                    {/* 이미지 번호: 이미지 아래 가운데 */}
                     {count > 1 && (
-                      <p className="absolute top-full right-0 mt-3 whitespace-nowrap text-[0.8rem]">
+                      <p className="absolute top-full left-1/2 -translate-x-1/2 mt-3 whitespace-nowrap text-[0.8rem]">
                         {index + 1} / {count}
                       </p>
                     )}
