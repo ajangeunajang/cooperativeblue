@@ -27,7 +27,7 @@ body {
   src: url("/fonts/NotoSerifKR-Condensed.woff2") format("woff2");
   font-weight: 100 900; /* 굵기 하나(400)만 있음: 어떤 굵기로 요청해도 이 파일 사용 */
   font-display: swap;
-  size-adjust: 95%; /* 국문만 영문보다 약간 작게 */
+  size-adjust: 105%; /* 국문이 영문보다 작아 보여 약간 크게 */
   unicode-range: U+3000-3003, U+3008-3011, U+3131-318E, U+AC00-D7A3;
 }
 

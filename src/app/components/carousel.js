@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import LazyVideo from "./lazyVideo";
-import { FIT_BOX, fitMedia } from "./media";
+import { FIT_BOX, fitMedia, mediaLook } from "./media";
 
 export default function Carousel({ className, projects }) {
   // 프로젝트 하나 = 캐러셀 한 화면
@@ -59,35 +59,48 @@ export default function Carousel({ className, projects }) {
           {page.map((m, index) => {
             const { type, url: src, poster, small } = m;
             const fit = fitMedia(m, small ? "object-center" : "object-top");
+            // 크기 정보가 있으면 미디어 크기의 상자 안에 미디어 + 오른쪽 아래 번호
+            const sized = m.width && m.height;
+            const mediaClass = sized ? `w-full h-full ${mediaLook(m)}` : fit.className;
+            const count = page.length;
             return (
               // 기본: 화면 가득(위쪽 정렬), 'small': 로고에 가려지지 않게 75% 크기로 가운데
+              // 여러 장이면 아래에 번호 자리(pb-10)를 남김
               <div
                 key={index}
                 className={`absolute inset-0 flex justify-center transition-opacity ease-in-out ${
-                  small ? "items-center" : "items-start p-4"
+                  small ? "items-center" : `items-start p-4 ${count > 1 ? "pb-10" : ""}`
                 } ${index === currentIndices[pageIndex] ? "opacity-100" : "opacity-0"}`}
               >
                 <div
                   style={FIT_BOX}
                   className={`flex justify-center ${small ? "w-3/4 h-3/4 items-center" : "w-full h-full items-start"}`}
                 >
-                  {type === "video" ? (
-                    <LazyVideo
-                      {...fit}
-                      src={src}
-                      poster={poster}
-                      active={index === currentIndices[pageIndex]}
-                    />
-                  ) : (
-                    <Image
-                      {...fit}
-                      src={src}
-                      width={m.width}
-                      height={m.height}
-                      sizes={small ? "75vw" : "100vw"}
-                      alt={`${projects[pageIndex].title} ${index + 1}`}
-                    />
-                  )}
+                  <div className={`relative ${sized ? "" : "w-full h-full"}`} style={sized ? fit.style : undefined}>
+                    {type === "video" ? (
+                      <LazyVideo
+                        className={mediaClass}
+                        src={src}
+                        poster={poster}
+                        active={index === currentIndices[pageIndex]}
+                      />
+                    ) : (
+                      <Image
+                        className={mediaClass}
+                        src={src}
+                        width={m.width}
+                        height={m.height}
+                        sizes={small ? "75vw" : "100vw"}
+                        alt={`${projects[pageIndex].title} ${index + 1}`}
+                      />
+                    )}
+                    {/* 이미지 번호: 이미지 오른쪽 아래 */}
+                    {count > 1 && (
+                      <p className="absolute top-full right-0 mt-3 whitespace-nowrap text-[0.8rem]">
+                        {index + 1} / {count}
+                      </p>
+                    )}
+                  </div>
                 </div>
               </div>
             );
