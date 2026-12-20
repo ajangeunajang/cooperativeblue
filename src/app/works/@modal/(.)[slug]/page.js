@@ -10,7 +10,7 @@ export default async function ProjectSheetPage({ params }) {
 
   return (
     <ProjectSheet key={slug} slug={slug}>
-      <div className="min-h-full lg:h-full px-4 pt-16 lg:pt-20 pb-16 lg:pb-6 text-[0.8rem]">
+      <div className="relative min-h-full lg:h-full px-4 pt-16 lg:pt-20 pb-16 lg:pb-6 text-[0.8rem]">
         <ProjectDetail {...data} inSheet />
       </div>
     </ProjectSheet>

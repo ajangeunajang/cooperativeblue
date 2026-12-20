@@ -20,6 +20,9 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
   return (
     // 데스크톱: 스크롤 없이 한 화면에 (왼쪽 정보 / 오른쪽 캐러셀), 모바일: 위아래로 쌓고 스크롤
     <div className="lg:h-full lg:grid lg:grid-cols-[15rem_1fr] lg:grid-rows-[1fr_auto] lg:gap-x-12">
+      {/* 닫기(X): 오른쪽 위, 메뉴와 내용 사이 */}
+      <BackToWorks className="absolute right-4 top-9 lg:top-11" />
+
       {/* 프로젝트 정보: 설명이 길면 이 영역 안에서만 스크롤 */}
       <aside className="mb-10 lg:mb-0 lg:col-start-1 lg:row-start-1 lg:min-h-0 lg:overflow-y-auto scrollbar-hidden">
         <h1 className="mb-6">{project.title}</h1>
@@ -41,7 +44,6 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
         )}
         {project.descriptionKo && <p className="mb-4 whitespace-pre-line">{project.descriptionKo}</p>}
         {project.descriptionEn && <p className="mb-4 whitespace-pre-line">{project.descriptionEn}</p>}
-        <BackToWorks className="inline-block mt-4" />
       </aside>
 
       {/* 미디어: Sanity에서 정한 순서대로 캐러셀 (남은 높이를 꽉 채움) */}
