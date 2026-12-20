@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 // 링크·버튼처럼 누를 수 있는 것 위에서는 십자 선이 160% 길이로 늘어나고 색이 반전(흰색 + difference)
 //   → 밝은 배경에선 진하게, 사진 위에선 사진 색이 뒤집혀 어디서든 보임
 // 화살표일 때는 아래에 Prev / Next 글자, 화살표와 글자도 사진 위에서 보이게 색 반전
-// 클릭하면 십자가 90도 돎 (십자는 90도 돌아도 같은 모양이라 그대로 이어짐)
+// 누를 수 있는 것을 클릭하면 십자가 90도 돎 (십자는 90도 돌아도 같은 모양이라 그대로 이어짐)
 // 마우스가 있는 기기에서만 켜짐 (터치 기기·JS가 꺼진 경우엔 기본 커서)
 
 // 선 두 개(가로·세로, 길이 같음)가 가운데에서 교차하는 십자
@@ -83,9 +83,10 @@ export default function Cursor() {
     // 스크롤로 커서 아래 요소가 바뀌는 경우
     const onOver = (e) => setState(stateFor(e.target));
     const onLeave = () => setVisible(false);
-    // 클릭: 십자일 때 90도 회전 (화살표는 돌면 방향이 바뀌므로 그대로)
+    // 클릭: 링크·버튼처럼 누를 수 있는 것을 누를 때만 90도 회전
+    // (빈 곳은 그대로, 화살표는 돌면 방향이 바뀌므로 그대로)
     const onDown = (e) => {
-      if (isCross(stateFor(e.target))) setAngles((prev) => prev.map((angle) => angle + 90));
+      if (stateFor(e.target) === "link") setAngles((prev) => prev.map((angle) => angle + 90));
     };
 
     window.addEventListener("pointermove", onMove);
