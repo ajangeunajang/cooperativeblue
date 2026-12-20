@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 // 사진의 이전/다음 영역(.cursor-arrow-left/right) 위에서는 십자 선이 길이 그대로 45도 돌아 < / > 가 됨
 // 링크·버튼처럼 누를 수 있는 것 위에서는 십자 선이 160% 길이로 늘어나고 색이 반전(흰색 + difference)
 //   → 밝은 배경에선 진하게, 사진 위에선 사진 색이 뒤집혀 어디서든 보임
-// 화살표일 때는 아래에 Prev / Next 글자
+// 화살표일 때는 아래에 Prev / Next 글자, 화살표와 글자도 사진 위에서 보이게 색 반전
 // 클릭하면 십자가 90도 돎 (십자는 90도 돌아도 같은 모양이라 그대로 이어짐)
 // 마우스가 있는 기기에서만 켜짐 (터치 기기·JS가 꺼진 경우엔 기본 커서)
 
@@ -22,8 +22,8 @@ const BLUE = "#00386C";
 const STATES = {
   cross: { lines: [[0, 0, 0], [0, 0, 90]], scale: 1, color: BLUE },
   link: { lines: [[0, 0, 0], [0, 0, 90]], scale: 1.6, color: "#ffffff", invert: true },
-  right: { lines: [[0, -H, 45], [0, H, 135]], scale: 1, color: BLUE },
-  left: { lines: [[0, -H, -45], [0, H, 45]], scale: 1, color: BLUE },
+  right: { lines: [[0, -H, 45], [0, H, 135]], scale: 1, color: "#ffffff", invert: true },
+  left: { lines: [[0, -H, -45], [0, H, 45]], scale: 1, color: "#ffffff", invert: true },
 };
 
 const isCross = (state) => state === "cross" || state === "link";
@@ -135,8 +135,8 @@ export default function Cursor() {
       ].map(([key, label]) => (
         <span
           key={key}
-          className="absolute left-0 top-4 -translate-x-1/2 whitespace-nowrap text-[0.7rem] leading-none text-[#00386C] transition-opacity duration-300 ease-out"
-          style={{ opacity: state === key ? 1 : 0 }}
+          className="absolute left-0 top-4 -translate-x-1/2 whitespace-nowrap text-[0.7rem] leading-none transition-opacity duration-300 ease-out"
+          style={{ opacity: state === key ? 1 : 0, color: shape.invert ? "#ffffff" : BLUE }}
         >
           {label}
         </span>
