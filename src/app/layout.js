@@ -1,4 +1,4 @@
-import { Noto_Serif_KR, Xanh_Mono } from "next/font/google";
+import { Nanum_Myeongjo, Xanh_Mono } from "next/font/google";
 
 import "./globals.css";
 import Cursor from "./components/cursor";
@@ -13,10 +13,10 @@ const xanhMono = Xanh_Mono({
   subsets: ["latin"],
 });
 
-// 국문 기본 서체 (Xanh Mono에 한글이 없어 한글은 이 서체로 표시)
-const notoSerifKR = Noto_Serif_KR({
-  variable: "--font-noto-serif-kr",
-  weight: "variable",
+// 국문 서체: 나눔명조 (Xanh Mono에 한글이 없어 한글은 이 서체로 표시)
+const nanumMyeongjo = Nanum_Myeongjo({
+  variable: "--font-nanum-myeongjo",
+  weight: ["400", "700"],
   preload: false, // 한글은 글자 범위별로 나눠 필요한 것만 받음
 });
 
@@ -48,7 +48,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ko" className={`${xanhMono.variable} ${notoSerifKR.variable}`}>
+    <html lang="ko" className={`${xanhMono.variable} ${nanumMyeongjo.variable}`}>
       <body
         className={`text-[#00386C] scrollbar-hidden break-keep leading-snug font-[500] font-sans font-pretendard antialiased`}
       >

@@ -20,7 +20,7 @@ body {
   /* font-family: Arial, Helvetica, sans-serif; */
 }
 
-/* 국문: Noto Serif KR 일반 장평 (layout.js에서 불러옴, Xanh Mono에 없는 한글을 표시) */
+/* 국문: 나눔명조 (layout.js에서 불러옴, Xanh Mono에 없는 한글을 표시) */
 
 ::selection {
   background: #fff;
