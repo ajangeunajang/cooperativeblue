@@ -22,6 +22,8 @@ export const video = defineType({
       type: "image",
     }),
     defineField({ name: "featured", title: "Works에 보이기", type: "boolean", initialValue: false }),
+    defineField({ name: "rounded", title: "라운딩", description: "모서리를 둥글게", type: "boolean", initialValue: false }),
+    defineField({ name: "small", title: "메인에서 75%로 작게", description: "로고에 가려지지 않게 메인에서만 작게, 가운데에", type: "boolean", initialValue: false }),
   ],
   preview: {
     select: { poster: "poster", filename: "file.asset.originalFilename", featured: "featured" },

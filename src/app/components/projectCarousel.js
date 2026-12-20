@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import LazyVideo from "./lazyVideo";
+import { ROUNDED } from "./rounded";
 
 // 상세 페이지 미디어 캐러셀: 왼쪽 절반 클릭 = 이전, 오른쪽 절반 = 다음 (키보드 ←/→도 가능)
 export default function ProjectCarousel({ media, title }) {
@@ -24,9 +25,10 @@ export default function ProjectCarousel({ media, title }) {
     <div className="lg:h-full lg:flex lg:flex-col">
       <div className="relative w-full h-[70vh] lg:h-auto lg:flex-1 lg:min-h-0">
         {media.map((m, index) => (
+          // 미디어는 실제 비율대로 상자 안에 맞춤(위쪽·가운데) → 라운딩이 보이는 모서리에 적용됨
           <div
             key={m.url}
-            className={`absolute inset-0 transition-opacity ease-in-out ${
+            className={`absolute inset-0 flex items-start justify-center transition-opacity ease-in-out ${
               index === current ? "opacity-100" : "opacity-0"
             }`}
             aria-hidden={index !== current}
@@ -36,15 +38,16 @@ export default function ProjectCarousel({ media, title }) {
                 src={m.url}
                 poster={m.poster}
                 active={index === current}
-                className="w-full h-full object-contain object-top"
+                className={`max-w-full max-h-full ${m.rounded ? ROUNDED : ""}`}
               />
             ) : (
               <Image
                 src={m.url}
-                fill
+                width={m.width ?? 0}
+                height={m.height ?? 0}
                 alt={`${title} ${index + 1}`}
                 sizes="(min-width: 1024px) 80vw, 100vw"
-                className="object-contain object-top"
+                className={`w-auto h-auto max-w-full max-h-full ${m.rounded ? ROUNDED : ""}`}
                 priority={index === 0}
               />
             )}

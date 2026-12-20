@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from "../components/footer";
 import LazyVideo from "../components/lazyVideo";
+import { ROUNDED } from "../components/rounded";
 import { CATEGORY_LABELS, getProjects } from "../data/projects";
 
 export const metadata = {
@@ -25,6 +26,7 @@ export default async function WorksPage({ searchParams }) {
       poster: m.poster,
       width: m.width,
       height: m.height,
+      rounded: m.rounded,
       title: project.title,
       slug: project.slug,
     }));
@@ -41,12 +43,12 @@ export default async function WorksPage({ searchParams }) {
         </p>
       )}
       <ul className="columns-2 md:columns-3 lg:columns-4 gap-10 lg:gap-32">
-        {items.map(({ type, src, poster, width, height, title, slug }) => (
+        {items.map(({ type, src, poster, width, height, rounded, title, slug }) => (
           <li key={src} className="break-inside-avoid mb-10 lg:mb-32">
             {/* scroll={false}: 시트가 화면 아래에서 올라오는 동안 목록 스크롤이 움직이지 않게 */}
             <Link href={`/works/${slug}`} scroll={false} className="block">
               {type === "video" ? (
-                <LazyVideo src={src} poster={poster} width={width} height={height} className="w-full h-auto" />
+                <LazyVideo src={src} poster={poster} width={width} height={height} className={`w-full h-auto ${rounded ? ROUNDED : ""}`} />
               ) : (
                 // 원본 크기로 자리를 미리 잡고 화면 폭에 맞춤
                 <Image
@@ -55,7 +57,7 @@ export default async function WorksPage({ searchParams }) {
                   height={height ?? 0}
                   alt={title}
                   sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                  className="w-full h-auto"
+                  className={`w-full h-auto ${rounded ? ROUNDED : ""}`}
                 />
               )}
             </Link>

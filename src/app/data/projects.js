@@ -33,7 +33,9 @@ const QUERY = `*[_type == "project" && defined(slug.current)] | order(orderRank)
     // 레이아웃이 이미지 로딩 전에도 자리를 잡도록 원본 크기 (영상은 포스터 크기)
     "width": select(_type == "video" => poster.asset->metadata.dimensions.width, asset->metadata.dimensions.width),
     "height": select(_type == "video" => poster.asset->metadata.dimensions.height, asset->metadata.dimensions.height),
-    "featured": featured == true
+    "featured": featured == true,
+    "rounded": rounded == true,
+    "small": small == true
   }
 }`;
 
