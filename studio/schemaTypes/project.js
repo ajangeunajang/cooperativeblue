@@ -53,6 +53,13 @@ export const project = defineType({
     }),
     defineField({ name: "year", title: "Year", type: "number" }),
     defineField({
+      name: "link",
+      title: "Website",
+      description: "있으면 상세 페이지에 링크로 나옴 (https://...)",
+      type: "url",
+      validation: (rule) => rule.uri({ scheme: ["http", "https"] }),
+    }),
+    defineField({
       name: "category",
       title: "Category",
       type: "array",

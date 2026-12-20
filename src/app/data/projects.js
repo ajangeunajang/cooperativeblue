@@ -23,6 +23,7 @@ const QUERY = `*[_type == "project" && defined(slug.current)] | order(orderRank)
   client,
   exhibition,
   year,
+  link,
   category,
   descriptionKo,
   descriptionEn,

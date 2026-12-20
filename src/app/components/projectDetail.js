@@ -5,6 +5,16 @@ import Footer from "./footer";
 import { DirectionLink } from "./pageDirection";
 import ProjectCarousel from "./projectCarousel";
 
+// https://www.example.com/path → example.com/path
+function displayHost(url) {
+  try {
+    const { hostname, pathname } = new URL(url);
+    return hostname.replace(/^www\./, "") + pathname.replace(/\/$/, "");
+  } catch {
+    return url;
+  }
+}
+
 // 프로젝트 상세 내용 (전체 페이지와 Works 위 시트에서 함께 사용)
 // inSheet: 시트 안에서는 이전/다음 이동이 기록을 쌓지 않아 닫으면 바로 목록으로
 //          전체 페이지에서는 일반 페이지 이동
@@ -30,6 +40,14 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
           {credit && <p>{credit}</p>}
           {project.year && <p>{project.year}</p>}
         </div>
+        {/* 웹사이트 링크: 새 탭에서 열림, 주소는 도메인만 보여줌 */}
+        {project.link && (
+          <p className="mb-6">
+            <a href={project.link} target="_blank" rel="noopener noreferrer">
+              {displayHost(project.link)} <span className="font-[Inter]">↗</span>
+            </a>
+          </p>
+        )}
         {/* 카테고리: 누르면 Works에서 해당 카테고리만 */}
         {project.category?.length > 0 && (
           <ul className="mb-6 flex flex-wrap gap-x-3">
