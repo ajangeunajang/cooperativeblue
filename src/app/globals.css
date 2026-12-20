@@ -20,16 +20,7 @@ body {
   /* font-family: Arial, Helvetica, sans-serif; */
 }
 
-/* 국문: Noto Serif KR을 장평 80%·자간 -4%로 줄인 서체 (scripts/build-condensed-kr-font.py로 생성)
-   한글 범위에만 적용되어 한글이 있을 때만 내려받음 */
-@font-face {
-  font-family: "Noto Serif KR Condensed";
-  src: url("/fonts/NotoSerifKR-Condensed.woff2") format("woff2");
-  font-weight: 100 900; /* 굵기 하나(400)만 있음: 어떤 굵기로 요청해도 이 파일 사용 */
-  font-display: swap;
-  size-adjust: 105%; /* 국문이 영문보다 작아 보여 약간 크게 */
-  unicode-range: U+3000-3003, U+3008-3011, U+3131-318E, U+AC00-D7A3;
-}
+/* 국문: Noto Serif KR 일반 장평 (layout.js에서 불러옴, Xanh Mono에 없는 한글을 표시) */
 
 ::selection {
   background: #fff;
@@ -109,14 +100,15 @@ input:-webkit-autofill:focus {
   }
 }
 
-.cursor-arrow-left {
-  cursor: url('/img/left.png') 10 8, pointer;
-  cursor: image-set(url('/img/left.png') 1x, url('/img/left@2x.png') 2x) 10 8, pointer;
+/* 커서는 components/cursor.js가 직접 그림 (마우스 기기에서만 html.custom-cursor)
+   기본 커서는 숨기고, 글 입력칸에서만 텍스트 커서 */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
 }
 
-.cursor-arrow-right {
-  cursor: url('/img/right.png') 10 8, pointer;
-  cursor: image-set(url('/img/right.png') 1x, url('/img/right@2x.png') 2x) 10 8, pointer;
+html.custom-cursor :is(input, textarea, select, [contenteditable="true"]) {
+  cursor: text !important;
 }
 
 @layer utilities {

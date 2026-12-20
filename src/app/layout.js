@@ -1,6 +1,7 @@
 import { Noto_Serif_KR, Xanh_Mono } from "next/font/google";
 
 import "./globals.css";
+import Cursor from "./components/cursor";
 import Header from "./components/header";
 import Nav from "./components/nav";
 import NavMobile from "./components/navMobile";
@@ -57,6 +58,7 @@ export default function RootLayout({ children }) {
         <Header />
         <Nav />
         <NavMobile />
+        <Cursor />
       </body>
     </html>
   );
