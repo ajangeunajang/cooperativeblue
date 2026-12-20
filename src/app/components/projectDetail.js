@@ -69,24 +69,29 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
         <ProjectCarousel media={project.media} title={project.title} />
       </div>
 
-      {/* 이전 / 다음 프로젝트: 데스크톱에선 이미지 칸 폭 안에 (왼쪽 끝 / 오른쪽 끝) */}
-      <nav className="mt-10 lg:mt-6 lg:col-start-2 lg:row-start-2 flex justify-between gap-6">
+      {/* 이전 / 다음 프로젝트: 데스크톱에선 이미지 칸 폭 안에 (왼쪽 끝 / 오른쪽 끝), 위에 1px 구분선 */}
+      <nav className="mt-10 lg:mt-6 pt-2 border-t border-[#00386C] lg:col-start-2 lg:row-start-2 flex justify-between gap-6">
         {prev ? (
           <DirectionLink direction="prev" hard={!inSheet} href={`/works/${prev.slug}`}>
-            Prev: {prev.title}
+            Prev:
+            <br />
+            {prev.title}
           </DirectionLink>
         ) : (
           <span />
         )}
         {next && (
           <DirectionLink direction="next" hard={!inSheet} href={`/works/${next.slug}`} className="text-right">
-            Next: {next.title}
+            Next:
+            <br />
+            {next.title}
           </DirectionLink>
         )}
       </nav>
 
-      {/* 푸터: 데스크톱에선 왼쪽 설명 칸 안, 이전/다음과 같은 줄 / 모바일에선 그 아래 */}
-      <Footer inline className="mt-2 lg:mt-6 lg:col-start-1 lg:row-start-2" />
+      {/* 푸터: 데스크톱에선 왼쪽 설명 칸 안, 이전/다음과 같은 줄 / 모바일에선 그 아래
+          (데스크톱에선 구분선 없이 이전/다음 글자와 높이만 맞춤: 투명 선 + 같은 여백) */}
+      <Footer inline className="mt-2 lg:mt-6 lg:pt-2 lg:border-t lg:border-transparent lg:col-start-1 lg:row-start-2" />
     </div>
   );
 }
