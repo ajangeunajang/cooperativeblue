@@ -35,6 +35,7 @@ const QUERY = `*[_type == "project" && defined(slug.current)] | order(orderRank)
     "height": select(_type == "video" => poster.asset->metadata.dimensions.height, asset->metadata.dimensions.height),
     "featured": featured == true,
     "rounded": rounded == true,
+    "shadow": shadow == true,
     "small": small == true
   }
 }`;
