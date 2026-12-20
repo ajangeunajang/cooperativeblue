@@ -91,7 +91,7 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
 
       {/* 푸터: 데스크톱에선 왼쪽 설명 칸 안, 이전/다음과 같은 줄 / 모바일에선 그 아래
           (데스크톱에선 구분선 없이 이전/다음 글자와 높이만 맞춤: 투명 선 + 같은 여백) */}
-      <Footer inline className="mt-2 lg:mt-6 lg:pt-2 lg:border-t lg:border-transparent lg:col-start-1 lg:row-start-2" />
+      <Footer inline className="mt-8 lg:mt-6 lg:pt-2 lg:border-t lg:border-transparent lg:col-start-1 lg:row-start-2" />
     </div>
   );
 }

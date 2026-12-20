@@ -47,8 +47,8 @@ export default function Footer({ className = "", inline = false }) {
       ref={footerRef}
       className={`${className} ${inline ? "" : "absolute top-[100%] left-0 p-4"} text-[0.8rem] w-full`}
     >
-      © 2023 Cooperative Blue.
-      <br />
+      {/* 데스크톱에서만 두 줄 (모바일은 한 줄) */}
+      © 2023 Cooperative Blue. <br className="hidden lg:inline" />
       All rights reserved.
     </footer>
   );
