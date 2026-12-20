@@ -2642,7 +2642,7 @@
     "@sanity/client" "^7.22.1"
     "@sanity/media-library-types" "^1.4.0"
 
-"@sanity/ui@^4.3.1", "@sanity/ui@^4.4.0":
+"@sanity/ui@4.4.0", "@sanity/ui@^4.3.1", "@sanity/ui@^4.4.0":
   version "4.4.0"
   resolved "https://registry.yarnpkg.com/@sanity/ui/-/ui-4.4.0.tgz#26893ff764c3f5f15780da90f667f70df5727341"
   integrity sha512-1xEHO8jRbRi2SBpmznPJV82oYDpUR/Am2ZGb8+IkF0sgCfnWhZlDKwvSBYppujrOFj4+WifORpHs2I7hs0Odtw==
