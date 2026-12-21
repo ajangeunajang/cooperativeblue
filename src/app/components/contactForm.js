@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from "react";
+import { CloseIcon } from "./backToWorks";
 
 const MAX_FILE_SIZE = 4 * 1024 * 1024;
 
@@ -8,7 +9,7 @@ const MAX_FILE_SIZE = 4 * 1024 * 1024;
 const inputClass =
   "w-full text-base lg:text-[0.8rem] bg-transparent border-b border-[#00386C] py-1 placeholder:text-[#00386C]/50 focus:outline-none rounded-none";
 
-export default function ContactForm({ className = "", draggable = false, open }) {
+export default function ContactForm({ className = "", draggable = false, open, onClose }) {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error | tooLarge
   const [fileName, setFileName] = useState("");
   // 제목("Project Inquiry")을 잡고 끌어서 폼 위치 이동
@@ -72,9 +73,17 @@ export default function ContactForm({ className = "", draggable = false, open })
       content
     );
 
+  // 닫기(X): 상세 페이지와 같은 1px 선, 폼 오른쪽 위 (onClose가 있을 때만)
+  const closeButton = onClose && (
+    <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 block p-2 -m-2">
+      <CloseIcon size={12} />
+    </button>
+  );
+
   if (status === "sent") {
     return wrap(
       <div className={`slow-spin ${className}`}>
+        {closeButton}
         <p>
           Thank you.
           <br />
@@ -89,6 +98,7 @@ export default function ContactForm({ className = "", draggable = false, open })
 
   return wrap(
     <form onSubmit={onSubmit} className={`slow-spin flex flex-col gap-2 ${className}`}>
+      {closeButton}
       <p {...dragHandleProps} className={`mb-2 ${dragHandleProps.className ?? ""}`}>
         Project Inquiry
       </p>

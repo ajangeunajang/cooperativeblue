@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useSheet } from "./projectSheet";
 
 // 1px X 그림 (상세 닫기, Contact 팝업 닫기에서 함께 사용)
-export function CloseIcon() {
+export function CloseIcon({ size = 18 }) {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true">
       <path d="M1 1L17 17M17 1L1 17" strokeWidth="1" vectorEffect="non-scaling-stroke" />
     </svg>
   );
