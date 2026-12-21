@@ -1,21 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import LazyVideo from "./lazyVideo";
 import { FIT_BOX, MULTIPLY, fitMedia, mediaLook } from "./media";
+import { useSlides } from "./useSlides";
 
 // 상세 페이지 미디어 캐러셀: 왼쪽 절반 클릭 = 이전, 오른쪽 절반 = 다음 (키보드 ←/→도 가능)
 // 데스크톱에선 캐러셀 위에서 스크롤해도 넘어감 (아래로 = 다음, 위로 = 이전)
+// 넘길 때는 좌우로 슬라이드
 export default function ProjectCarousel({ media, title }) {
-  const [current, setCurrent] = useState(0);
   const count = media.length;
-  const go = (step) => setCurrent((i) => (i + step + count) % count);
+  const { current, go, jump, slideStyle } = useSlides(count);
 
   // Works에서 누른 미디어부터 보이게 (?i=2 → 세 번째)
   useEffect(() => {
     const i = Number(new URLSearchParams(window.location.search).get("i"));
-    if (Number.isInteger(i) && i > 0 && i < count) setCurrent(i);
+    if (Number.isInteger(i) && i > 0 && i < count) jump(i);
   }, [count]);
 
   useEffect(() => {
@@ -51,7 +52,7 @@ export default function ProjectCarousel({ media, title }) {
       const step = total > 0 ? 1 : -1;
       locked = true;
       total = 0;
-      setCurrent((i) => Math.min(count - 1, Math.max(0, i + step)));
+      go(step, false);
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => {
@@ -62,7 +63,8 @@ export default function ProjectCarousel({ media, title }) {
 
   return (
     <div ref={box} className="lg:h-full lg:flex lg:flex-col">
-      <div className="relative w-full h-[70vh] lg:h-auto lg:flex-1 lg:min-h-0">
+      {/* overflow-x-clip: 옆으로 나간 장이 왼쪽 정보 칸 위로 보이지 않게 (아래 번호는 보이게 세로는 그대로) */}
+      <div className="relative w-full h-[70vh] lg:h-auto lg:flex-1 lg:min-h-0 overflow-x-clip">
         {media.map((m, index) => {
           // 크기 정보가 있으면 미디어 크기의 상자를 만들어 그 안에 미디어 + 오른쪽 아래 번호
           const sized = m.width && m.height;
@@ -72,11 +74,9 @@ export default function ProjectCarousel({ media, title }) {
             // 미디어는 상자 안에 비율대로 꽉 맞춤(위쪽·가운데)
             <div
               key={m.url}
-              style={FIT_BOX}
+              style={{ ...FIT_BOX, ...slideStyle(index) }}
               // Multiply는 이 상자에 (크기 맞춤 상자는 따로 그려져 안쪽 미디어만으론 배경과 섞이지 않음)
-              className={`absolute inset-0 flex items-start justify-center transition-opacity ease-in-out ${
-                m.multiply ? MULTIPLY : ""
-              } ${index === current ? "opacity-100" : "opacity-0"}`}
+              className={`absolute inset-0 flex items-start justify-center ${m.multiply ? MULTIPLY : ""}`}
               aria-hidden={index !== current}
             >
               <div className={`relative ${sized ? "" : "w-full h-full"}`} style={sized ? fit.style : undefined}>
