@@ -61,10 +61,24 @@ export default function ProjectCarousel({ media, title }) {
     };
   }, [count]);
 
+  // 모바일 캐러셀 높이: 지금 보이는 사진 높이에 맞춰 부드럽게 바뀜 (최대 화면 70%) → 사진 아래 빈 공간 없음
+  // 폭은 화면 폭 - 좌우 여백(2rem). 크기 정보가 없으면 70%
+  const cur = media[current];
+  const mobileHeight = cur?.width && cur?.height ? `min(70vh, calc((100vw - 2rem) * ${cur.height / cur.width}))` : "70vh";
+
   return (
     <div ref={box} className="lg:h-full lg:flex lg:flex-col">
+      {/* 모바일 이미지 번호: 사진 위 오른쪽에 고정, 숫자만 바뀜 */}
+      {count > 1 && (
+        <p className="lg:hidden mb-3 text-right">
+          {current + 1} / {count}
+        </p>
+      )}
       {/* overflow-x-clip: 옆으로 나간 장이 왼쪽 정보 칸 위로 보이지 않게 (아래 번호는 보이게 세로는 그대로) */}
-      <div className="relative w-full h-[70vh] lg:h-auto lg:flex-1 lg:min-h-0 overflow-x-clip">
+      <div
+        style={{ "--h": mobileHeight }}
+        className="relative w-full h-[var(--h)] transition-[height] duration-[600ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] lg:transition-none lg:h-auto lg:flex-1 lg:min-h-0 overflow-x-clip"
+      >
         {media.map((m, index) => {
           // 크기 정보가 있으면 미디어 크기의 상자를 만들어 그 안에 미디어
           const sized = m.width && m.height;
@@ -98,10 +112,10 @@ export default function ProjectCarousel({ media, title }) {
           );
         })}
 
-        {/* 이미지 번호: 사진과 같이 움직이지 않고 제자리에서 숫자만 바뀜
+        {/* 데스크톱 이미지 번호: 사진과 같이 움직이지 않고 제자리에서 숫자만 바뀜
             지금 사진과 같은 크기의 빈 상자를 겹쳐 그 오른쪽 아래에 */}
         {count > 1 && (
-          <div style={FIT_BOX} className="absolute inset-0 flex items-start justify-center pointer-events-none">
+          <div style={FIT_BOX} className="absolute inset-0 hidden lg:flex items-start justify-center pointer-events-none">
             <div
               className={`relative ${media[current].width && media[current].height ? "" : "w-full h-full"}`}
               style={fitMedia(media[current]).style}
@@ -129,9 +143,9 @@ export default function ProjectCarousel({ media, title }) {
         )}
       </div>
 
-      {/* 이미지 아래로 내려간 번호가 들어갈 자리 */}
+      {/* 데스크톱: 이미지 아래로 내려간 번호가 들어갈 자리 */}
       {count > 1 && (
-        <p className="mt-3 invisible" aria-hidden="true">
+        <p className="hidden lg:block mt-3 invisible" aria-hidden="true">
           0
         </p>
       )}

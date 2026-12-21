@@ -28,15 +28,17 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
         : project.client;
 
   return (
-    // 데스크톱: 스크롤 없이 한 화면에 (왼쪽 정보 / 오른쪽 캐러셀), 모바일: 위아래로 쌓고 스크롤
-    <div className="lg:h-full lg:grid lg:grid-cols-[20rem_1fr] lg:grid-rows-[1fr_auto] lg:gap-x-12">
+    // 데스크톱: 스크롤 없이 한 화면에 (왼쪽 정보 / 오른쪽 캐러셀)
+    // 모바일: 위아래로 쌓고 스크롤 — 제목·키워드 → 이미지 → 설명 → 이전/다음 → 푸터 (order로 순서)
+    <div className="flex flex-col lg:h-full lg:grid lg:grid-cols-[20rem_1fr] lg:grid-rows-[1fr_auto] lg:gap-x-12">
       {/* 닫기(X): 오른쪽 위, 메뉴와 내용 사이 */}
       <BackToWorks className="absolute right-4 top-9 lg:top-11" />
 
-      {/* 프로젝트 정보: 설명이 길면 이 영역 안에서만 스크롤 */}
-      <aside className="mb-10 lg:mb-0 lg:col-start-1 lg:row-start-1 lg:min-h-0 lg:overflow-y-auto scrollbar-hidden">
+      {/* 프로젝트 정보: 설명이 길면 이 영역 안에서만 스크롤
+          모바일에선 상자 없이(contents) 안의 두 덩어리가 따로 놓임: 제목 쪽은 이미지 위, 설명 쪽은 이미지 아래 */}
+      <aside className="contents lg:block lg:col-start-1 lg:row-start-1 lg:min-h-0 lg:overflow-y-auto scrollbar-hidden">
         {/* 제목 바로 아래 연도, 클라이언트·전시명, 키워드 (사이 여백 없이) */}
-        <div className="mb-6">
+        <div className="order-1 lg:mb-6">
           <h1>{project.title}</h1>
           {project.year && <p>{project.year}</p>}
           {credit && <p>{credit}</p>}
@@ -53,26 +55,31 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
             </ul>
           )}
         </div>
-        {project.descriptionKo && <p className="mb-4 whitespace-pre-line">{project.descriptionKo}</p>}
-        {project.descriptionEn && <p className="mb-4 whitespace-pre-line">{project.descriptionEn}</p>}
-        {/* 웹사이트 링크: 설명 아래, 새 탭에서 열림, 주소는 도메인만 보여줌 */}
-        {project.link && (
-          <p className="mb-4">
-            <a href={project.link} target="_blank" rel="noopener noreferrer">
-              {displayHost(project.link)} <span className="font-[Inter]">↗</span>
-            </a>
-          </p>
+        {/* 설명: 하나도 없으면 빈 여백이 생기지 않게 상자째 생략 */}
+        {(project.descriptionKo || project.descriptionEn || project.link) && (
+          <div className="order-3 mt-10 lg:mt-0">
+            {project.descriptionKo && <p className="mb-4 whitespace-pre-line">{project.descriptionKo}</p>}
+            {project.descriptionEn && <p className="mb-4 whitespace-pre-line">{project.descriptionEn}</p>}
+            {/* 웹사이트 링크: 설명 아래, 새 탭에서 열림, 주소는 도메인만 보여줌 */}
+            {project.link && (
+              <p className="mb-4">
+                <a href={project.link} target="_blank" rel="noopener noreferrer">
+                  {displayHost(project.link)} <span className="font-[Inter]">↗</span>
+                </a>
+              </p>
+            )}
+          </div>
         )}
       </aside>
 
       {/* 미디어: Sanity에서 정한 순서대로 캐러셀 (남은 높이를 꽉 채움) */}
-      <div className="lg:col-start-2 lg:row-start-1 lg:min-h-0">
+      <div className="order-2 lg:col-start-2 lg:row-start-1 lg:min-h-0">
         <ProjectCarousel media={project.media} title={project.title} />
       </div>
 
       {/* 이전 / 다음 프로젝트: 이미지 아래, 위에 1px 구분선
           데스크톱에선 이미지 칸 폭 안에 (왼쪽 끝 / 오른쪽 끝) */}
-      <nav className="mt-10 lg:mt-6 pt-2 border-t border-[#00386C] lg:col-start-2 lg:row-start-2 flex justify-between gap-6">
+      <nav className="order-4 mt-6 lg:mt-6 pt-2 border-t border-[#00386C] lg:col-start-2 lg:row-start-2 flex justify-between gap-6">
         {prev ? (
           <DirectionLink direction="prev" hard={!inSheet} href={`/works/${prev.slug}`}>
             <span className="font-[Inter]">↖</span> Prev:
@@ -93,7 +100,7 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
 
       {/* 푸터: 데스크톱에선 왼쪽 설명 칸 안, 이전/다음과 같은 줄 / 모바일에선 그 아래
           (데스크톱에선 구분선 없이 이전/다음 글자와 높이만 맞춤: 투명 선 + 같은 여백) */}
-      <Footer inline className="mt-8 lg:mt-6 lg:pt-2 lg:border-t lg:border-transparent lg:col-start-1 lg:row-start-2" />
+      <Footer inline className="order-5 mt-8 lg:mt-6 lg:pt-2 lg:border-t lg:border-transparent lg:col-start-1 lg:row-start-2" />
     </div>
   );
 }
