@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import LazyVideo from "./lazyVideo";
 import { FIT_BOX, MULTIPLY, fitMedia, mediaLook } from "./media";
 
 // 상세 페이지 미디어 캐러셀: 왼쪽 절반 클릭 = 이전, 오른쪽 절반 = 다음 (키보드 ←/→도 가능)
+// 데스크톱에선 캐러셀 위에서 스크롤해도 넘어감 (아래로 = 다음, 위로 = 이전)
 export default function ProjectCarousel({ media, title }) {
   const [current, setCurrent] = useState(0);
   const count = media.length;
@@ -27,8 +28,40 @@ export default function ProjectCarousel({ media, title }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [count]);
 
+  // 데스크톱 스크롤로 넘기기: 한 번 굴리면(트랙패드 관성 포함) 한 장만, 끝에서는 멈춤
+  const box = useRef(null);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || count < 2) return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    let locked = false; // 한 번 넘긴 뒤, 스크롤이 잠깐 멈출 때까지 더 안 넘김
+    let total = 0; // 살짝 스친 스크롤은 무시하려고 모으는 양
+    let idle;
+    const onWheel = (e) => {
+      if (!desktop.matches) return;
+      e.preventDefault();
+      clearTimeout(idle);
+      idle = setTimeout(() => {
+        locked = false;
+        total = 0;
+      }, 200);
+      if (locked) return;
+      total += Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(total) < 30) return;
+      const step = total > 0 ? 1 : -1;
+      locked = true;
+      total = 0;
+      setCurrent((i) => Math.min(count - 1, Math.max(0, i + step)));
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      clearTimeout(idle);
+    };
+  }, [count]);
+
   return (
-    <div className="lg:h-full lg:flex lg:flex-col">
+    <div ref={box} className="lg:h-full lg:flex lg:flex-col">
       <div className="relative w-full h-[70vh] lg:h-auto lg:flex-1 lg:min-h-0">
         {media.map((m, index) => {
           // 크기 정보가 있으면 미디어 크기의 상자를 만들어 그 안에 미디어 + 오른쪽 아래 번호
