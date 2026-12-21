@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 // 마우스를 따라다니는 1px 십자 커서
 // 사진의 이전/다음 영역(.cursor-arrow-left/right) 위에서는 십자 선이 길이 그대로 45도 돌아 < / > 가 됨
 // 링크·버튼처럼 누를 수 있는 것 위에서는 십자 선이 160% 길이로 늘어남
-// 모든 상태에서 색은 반전(흰색 + difference) → 밝은 배경에선 진하게, 사진 위에선 사진 색이 뒤집혀 어디서든 보임
+// 색은 반전(흰색 + difference) → 밝은 배경에선 진하게, 사진 위에선 사진 색이 뒤집혀 어디서든 보임
+// 단, 누를 수 있는 사진·영상(Works 썸네일 등) 위에서는 반전 없이 흰색
 // 화살표일 때는 아래에 Prev / Next 글자 (글자도 반전)
 // 누를 수 있는 것을 클릭하면 십자가 90도 돎 (십자는 90도 돌아도 같은 모양이라 그대로 이어짐)
 // 마우스가 있는 기기에서만 켜짐 (터치 기기·JS가 꺼진 경우엔 기본 커서)
@@ -22,11 +23,12 @@ const BLUE = "#00386C";
 const STATES = {
   cross: { lines: [[0, 0, 0], [0, 0, 90]], scale: 1, color: "#ffffff", invert: true },
   link: { lines: [[0, 0, 0], [0, 0, 90]], scale: 1.6, color: "#ffffff", invert: true },
+  media: { lines: [[0, 0, 0], [0, 0, 90]], scale: 1.6, color: "#ffffff", invert: false },
   right: { lines: [[0, -H, 45], [0, H, 135]], scale: 1, color: "#ffffff", invert: true },
   left: { lines: [[0, -H, -45], [0, H, 45]], scale: 1, color: "#ffffff", invert: true },
 };
 
-const isCross = (state) => state === "cross" || state === "link";
+const isCross = (state) => state === "cross" || state === "link" || state === "media";
 
 // 다음 각도: 지금 각도에서 가장 적게 돌아 목표 모양이 되도록
 // 선은 180도 돌아도 같은 모양, 십자는 90도 돌아도 같은 모양(선 두 개가 자리를 바꿈)
@@ -45,7 +47,8 @@ function stateFor(target) {
   if (target.closest("input, textarea, select, [contenteditable='true']")) return "text";
   if (target.closest(".cursor-arrow-left")) return "left";
   if (target.closest(".cursor-arrow-right")) return "right";
-  if (target.closest("a[href], button, label, summary, [role='button'], .cursor-pointer")) return "link";
+  const clickable = target.closest("a[href], button, label, summary, [role='button'], .cursor-pointer");
+  if (clickable) return target.closest("img, video") ? "media" : "link";
   return "cross";
 }
 
@@ -86,7 +89,7 @@ export default function Cursor() {
     // 클릭: 링크·버튼처럼 누를 수 있는 것을 누를 때만 90도 회전
     // (빈 곳은 그대로, 화살표는 돌면 방향이 바뀌므로 그대로)
     const onDown = (e) => {
-      if (stateFor(e.target) === "link") setAngles((prev) => prev.map((angle) => angle + 90));
+      if (isCross(stateFor(e.target)) && stateFor(e.target) !== "cross") setAngles((prev) => prev.map((angle) => angle + 90));
     };
 
     window.addEventListener("pointermove", onMove);
