@@ -66,7 +66,7 @@ export default function ProjectCarousel({ media, title }) {
       {/* overflow-x-clip: 옆으로 나간 장이 왼쪽 정보 칸 위로 보이지 않게 (아래 번호는 보이게 세로는 그대로) */}
       <div className="relative w-full h-[70vh] lg:h-auto lg:flex-1 lg:min-h-0 overflow-x-clip">
         {media.map((m, index) => {
-          // 크기 정보가 있으면 미디어 크기의 상자를 만들어 그 안에 미디어 + 오른쪽 아래 번호
+          // 크기 정보가 있으면 미디어 크기의 상자를 만들어 그 안에 미디어
           const sized = m.width && m.height;
           const fit = fitMedia(m);
           const mediaClass = sized ? `w-full h-full ${mediaLook(m)}` : fit.className;
@@ -93,16 +93,25 @@ export default function ProjectCarousel({ media, title }) {
                     priority={index === 0}
                   />
                 )}
-                {/* 이미지 번호: 이미지 오른쪽 아래 */}
-                {count > 1 && (
-                  <p className="absolute top-full right-0 mt-3 whitespace-nowrap">
-                    {index + 1} / {count}
-                  </p>
-                )}
               </div>
             </div>
           );
         })}
+
+        {/* 이미지 번호: 사진과 같이 움직이지 않고 제자리에서 숫자만 바뀜
+            지금 사진과 같은 크기의 빈 상자를 겹쳐 그 오른쪽 아래에 */}
+        {count > 1 && (
+          <div style={FIT_BOX} className="absolute inset-0 flex items-start justify-center pointer-events-none">
+            <div
+              className={`relative ${media[current].width && media[current].height ? "" : "w-full h-full"}`}
+              style={fitMedia(media[current]).style}
+            >
+              <p className="absolute top-full right-0 mt-3 whitespace-nowrap">
+                {current + 1} / {count}
+              </p>
+            </div>
+          </div>
+        )}
 
         {count > 1 && (
           <>

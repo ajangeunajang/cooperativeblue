@@ -57,52 +57,39 @@ function CarouselPage({ id, media, title }) {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      {media.map((m, index) => {
-        const { type, url: src, poster, small } = m;
-        const fit = fitMedia(m, small ? "object-center" : "object-top");
-        // 크기 정보가 있으면 미디어 크기의 상자 안에 미디어 + 가운데 아래 번호
-        const sized = m.width && m.height;
-        const mediaClass = sized ? `w-full h-full ${mediaLook(m)}` : fit.className;
-        return (
-          // 기본: 화면 가득(데스크톱은 위쪽, 모바일은 세로 가운데), 'small': 로고에 가려지지 않게 75% 크기로 가운데
-          // 여러 장이면 아래에 번호 자리(pb-10)를 남김
-          // Multiply는 이 바깥 상자에 (안쪽 상자는 따로 그려져 배경과 섞이지 않음)
-          <div
-            key={index}
-            style={slideStyle(index)}
-            aria-hidden={index !== current}
-            className={`absolute inset-0 flex justify-center ${
-              small ? "items-center" : `items-center lg:items-start p-4 ${count > 1 ? "pb-10" : ""}`
-            } ${m.multiply ? MULTIPLY : ""}`}
-          >
-            <div
-              style={FIT_BOX}
-              className={`flex justify-center ${small ? "w-3/4 h-3/4 items-center" : "w-full h-full items-center lg:items-start"}`}
-            >
-              <div className={`relative ${sized ? "" : "w-full h-full"}`} style={sized ? fit.style : undefined}>
-                {type === "video" ? (
-                  <LazyVideo className={mediaClass} src={src} poster={poster} active={index === current} />
-                ) : (
-                  <Image
-                    className={mediaClass}
-                    src={src}
-                    width={m.width}
-                    height={m.height}
-                    sizes={small ? "75vw" : "100vw"}
-                    alt={`${title} ${index + 1}`}
-                  />
-                )}
-                {/* 이미지 번호: 이미지 아래 가운데 */}
-                {count > 1 && (
-                  <p className="absolute top-full left-1/2 -translate-x-1/2 mt-3 whitespace-nowrap text-[0.8rem]">
-                    {index + 1} / {count}
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
-        );
-      })}
+      {media.map((m, index) => (
+        // Multiply는 이 바깥 상자에 (안쪽 상자는 따로 그려져 배경과 섞이지 않음)
+        <Frame
+          key={index}
+          m={m}
+          count={count}
+          style={slideStyle(index)}
+          aria-hidden={index !== current}
+          className={m.multiply ? MULTIPLY : ""}
+        >
+          {m.type === "video" ? (
+            <LazyVideo className={mediaClass(m)} src={m.url} poster={m.poster} active={index === current} />
+          ) : (
+            <Image
+              className={mediaClass(m)}
+              src={m.url}
+              width={m.width}
+              height={m.height}
+              sizes={m.small ? "75vw" : "100vw"}
+              alt={`${title} ${index + 1}`}
+            />
+          )}
+        </Frame>
+      ))}
+
+      {/* 이미지 번호: 사진과 같이 움직이지 않고 제자리에서 숫자만 바뀜 (지금 사진 크기에 맞춰 아래 가운데) */}
+      {count > 1 && (
+        <Frame m={media[current]} count={count} className="pointer-events-none">
+          <p className="absolute top-full left-1/2 -translate-x-1/2 mt-3 whitespace-nowrap text-[0.8rem]">
+            {current + 1} / {count}
+          </p>
+        </Frame>
+      )}
 
       {/* 이전/다음 버튼 */}
       <button
@@ -114,5 +101,36 @@ function CarouselPage({ id, media, title }) {
         className="cursor-arrow-right absolute right-0 top-1/2 transform -translate-y-1/2 z-10 w-[45vw] h-[50vh]"
       ></button>
     </section>
+  );
+}
+
+// 크기 정보가 있으면 미디어 크기의 상자에 맞춤
+const mediaClass = (m) => {
+  const fit = fitMedia(m, m.small ? "object-center" : "object-top");
+  return m.width && m.height ? `w-full h-full ${mediaLook(m)}` : fit.className;
+};
+
+// 한 장의 자리: 기본은 화면 가득(데스크톱은 위쪽, 모바일은 세로 가운데), 'small'은 로고에 가려지지 않게 75% 크기로 가운데
+// 여러 장이면 아래에 번호 자리(pb-10)를 남김. 안쪽 상자는 미디어 크기 → 번호를 미디어 바로 아래에 둘 수 있음
+function Frame({ m, count, className = "", children, ...props }) {
+  const { small } = m;
+  const fit = fitMedia(m, small ? "object-center" : "object-top");
+  const sized = m.width && m.height;
+  return (
+    <div
+      {...props}
+      className={`absolute inset-0 flex justify-center ${
+        small ? "items-center" : `items-center lg:items-start p-4 ${count > 1 ? "pb-10" : ""}`
+      } ${className}`}
+    >
+      <div
+        style={FIT_BOX}
+        className={`flex justify-center ${small ? "w-3/4 h-3/4 items-center" : "w-full h-full items-center lg:items-start"}`}
+      >
+        <div className={`relative ${sized ? "" : "w-full h-full"}`} style={sized ? fit.style : undefined}>
+          {children}
+        </div>
+      </div>
+    </div>
   );
 }
