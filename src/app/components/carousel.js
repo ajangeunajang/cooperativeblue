@@ -82,24 +82,28 @@ function CarouselPage({ id, media, title }) {
         </Frame>
       ))}
 
-      {/* 이미지 번호: 사진과 같이 움직이지 않고 제자리에서 숫자만 바뀜 (지금 사진 크기에 맞춰 아래 가운데) */}
+      {/* 이미지 번호: 사진 크기와 상관없이 화면 아래 가운데에 고정, 숫자만 바뀜 (모바일은 하단 메뉴 위) */}
       {count > 1 && (
-        <Frame m={media[current]} count={count} className="pointer-events-none">
-          <p className="absolute top-full left-1/2 -translate-x-1/2 mt-3 whitespace-nowrap text-[0.8rem]">
-            {current + 1} / {count}
-          </p>
-        </Frame>
+        <p className="pointer-events-none absolute bottom-10 lg:bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-[0.8rem]">
+          {current + 1} / {count}
+        </p>
       )}
 
-      {/* 이전/다음 버튼 */}
-      <button
-        onClick={() => go(-1)}
-        className="cursor-arrow-left absolute left-0 top-1/2 transform -translate-y-1/2 z-10 w-[45vw] h-[50vh]"
-      ></button>
-      <button
-        onClick={() => go(1)}
-        className="cursor-arrow-right absolute right-0 top-1/2 transform -translate-y-1/2 z-10 w-[45vw] h-[50vh]"
-      ></button>
+      {/* 이전/다음 버튼: 2장 이상일 때만 (1장이면 화살표 커서도 없음) */}
+      {count > 1 && (
+        <>
+          <button
+            onClick={() => go(-1)}
+            aria-label="Previous image"
+            className="cursor-arrow-left absolute left-0 top-1/2 transform -translate-y-1/2 z-10 w-[45vw] h-[50vh]"
+          ></button>
+          <button
+            onClick={() => go(1)}
+            aria-label="Next image"
+            className="cursor-arrow-right absolute right-0 top-1/2 transform -translate-y-1/2 z-10 w-[45vw] h-[50vh]"
+          ></button>
+        </>
+      )}
     </section>
   );
 }
@@ -111,7 +115,7 @@ const mediaClass = (m) => {
 };
 
 // 한 장의 자리: 기본은 화면 가득(데스크톱은 위쪽, 모바일은 세로 가운데), 'small'은 로고에 가려지지 않게 75% 크기로 가운데
-// 여러 장이면 아래에 번호 자리(pb-10)를 남김. 안쪽 상자는 미디어 크기 → 번호를 미디어 바로 아래에 둘 수 있음
+// 여러 장이면 아래에 번호 자리를 남김 (모바일은 하단 메뉴까지 pb-16). 안쪽 상자는 미디어 크기 → 번호를 미디어 바로 아래에 둘 수 있음
 function Frame({ m, count, className = "", children, ...props }) {
   const { small } = m;
   const fit = fitMedia(m, small ? "object-center" : "object-top");
@@ -120,7 +124,7 @@ function Frame({ m, count, className = "", children, ...props }) {
     <div
       {...props}
       className={`absolute inset-0 flex justify-center ${
-        small ? "items-center" : `items-center lg:items-start p-4 ${count > 1 ? "pb-10" : ""}`
+        small ? "items-center" : `items-center lg:items-start p-4 ${count > 1 ? "pb-16 lg:pb-10" : ""}`
       } ${className}`}
     >
       <div
