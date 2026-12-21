@@ -23,6 +23,7 @@ export const project = defineType({
       options: { source: "title" },
       validation: (rule) => rule.required(),
     }),
+    defineField({ name: "year", title: "Year", type: "number" }),
     defineField({
       name: "kind",
       title: "Type",
@@ -51,7 +52,6 @@ export const project = defineType({
       type: "string",
       hidden: ({ document }) => document?.kind !== "exhibition",
     }),
-    defineField({ name: "year", title: "Year", type: "number" }),
     defineField({
       name: "link",
       title: "Website",
