@@ -70,7 +70,7 @@ export default function ProjectCarousel({ media, title }) {
     <div ref={box} className="lg:h-full lg:flex lg:flex-col">
       {/* 모바일 이미지 번호: 사진 위 오른쪽에 고정, 숫자만 바뀜 */}
       {count > 1 && (
-        <p className="lg:hidden mb-3 text-right">
+        <p className="lg:hidden mb-1 text-right">
           {current + 1} / {count}
         </p>
       )}
