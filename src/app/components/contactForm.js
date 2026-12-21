@@ -78,7 +78,7 @@ export default function ContactForm({ className = "", draggable = false, open })
         <p>
           Thank you.
           <br />
-          We&apos;ll get back to you soon.
+          We’ll get back to you soon.
         </p>
         <button onClick={() => setStatus("idle")} className="mt-[1lh]">
           <span className="font-[Inter]">↗</span> Send another
