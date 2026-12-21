@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import LazyVideo from "./lazyVideo";
-import { FIT_BOX, fitMedia, mediaLook } from "./media";
+import { FIT_BOX, MULTIPLY, fitMedia, mediaLook } from "./media";
 
 // 상세 페이지 미디어 캐러셀: 왼쪽 절반 클릭 = 이전, 오른쪽 절반 = 다음 (키보드 ←/→도 가능)
 export default function ProjectCarousel({ media, title }) {
@@ -40,9 +40,10 @@ export default function ProjectCarousel({ media, title }) {
             <div
               key={m.url}
               style={FIT_BOX}
+              // Multiply는 이 상자에 (크기 맞춤 상자는 따로 그려져 안쪽 미디어만으론 배경과 섞이지 않음)
               className={`absolute inset-0 flex items-start justify-center transition-opacity ease-in-out ${
-                index === current ? "opacity-100" : "opacity-0"
-              }`}
+                m.multiply ? MULTIPLY : ""
+              } ${index === current ? "opacity-100" : "opacity-0"}`}
               aria-hidden={index !== current}
             >
               <div className={`relative ${sized ? "" : "w-full h-full"}`} style={sized ? fit.style : undefined}>

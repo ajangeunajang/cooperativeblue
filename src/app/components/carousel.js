@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import LazyVideo from "./lazyVideo";
-import { FIT_BOX, fitMedia, mediaLook } from "./media";
+import { FIT_BOX, MULTIPLY, fitMedia, mediaLook } from "./media";
 
 export default function Carousel({ className, projects }) {
   // 프로젝트 하나 = 캐러셀 한 화면
@@ -85,11 +85,12 @@ export default function Carousel({ className, projects }) {
             return (
               // 기본: 화면 가득(데스크톱은 위쪽, 모바일은 세로 가운데), 'small': 로고에 가려지지 않게 75% 크기로 가운데
               // 여러 장이면 아래에 번호 자리(pb-10)를 남김
+              // Multiply는 이 바깥 상자에 (안쪽 상자는 따로 그려져 배경과 섞이지 않음)
               <div
                 key={index}
                 className={`absolute inset-0 flex justify-center transition-opacity ease-in-out ${
                   small ? "items-center" : `items-center lg:items-start p-4 ${count > 1 ? "pb-10" : ""}`
-                } ${index === currentIndices[pageIndex] ? "opacity-100" : "opacity-0"}`}
+                } ${m.multiply ? MULTIPLY : ""} ${index === currentIndices[pageIndex] ? "opacity-100" : "opacity-0"}`}
               >
                 <div
                   style={FIT_BOX}
