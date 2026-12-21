@@ -29,7 +29,7 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
 
   return (
     // 데스크톱: 스크롤 없이 한 화면에 (왼쪽 정보 / 오른쪽 캐러셀), 모바일: 위아래로 쌓고 스크롤
-    <div className="lg:h-full lg:grid lg:grid-cols-[15rem_1fr] lg:grid-rows-[1fr_auto] lg:gap-x-12">
+    <div className="lg:h-full lg:grid lg:grid-cols-[20rem_1fr] lg:grid-rows-[1fr_auto] lg:gap-x-12">
       {/* 닫기(X): 오른쪽 위, 메뉴와 내용 사이 */}
       <BackToWorks className="absolute right-4 top-9 lg:top-11" />
 
@@ -40,9 +40,9 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
           <h1>{project.title}</h1>
           {project.year && <p>{project.year}</p>}
           {credit && <p>{credit}</p>}
-          {/* 카테고리: 한 줄에 하나씩, 왼쪽으로 한 글자 들여 씀, 누르면 Works에서 해당 카테고리만 */}
+          {/* 카테고리: 한 줄에 하나씩, 왼쪽으로 두 글자 들여 씀, 누르면 Works에서 해당 카테고리만 */}
           {project.category?.length > 0 && (
-            <ul className="pl-[1em]">
+            <ul className="pl-[2em]">
               {project.category.map((c) => (
                 <li key={c}>
                   <Link href={`/works?category=${c}`}>
