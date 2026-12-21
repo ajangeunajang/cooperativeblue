@@ -40,6 +40,7 @@ const QUERY = `*[_type == "project" && defined(slug.current)] | order(orderRank)
     "featured": featured == true,
     "rounded": rounded == true,
     "shadow": shadow == true,
+    "shadowStrong": shadowStrong == true,
     "multiply": multiply == true,
     "small": small == true
   }
