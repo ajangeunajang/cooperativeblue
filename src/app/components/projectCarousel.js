@@ -68,12 +68,11 @@ export default function ProjectCarousel({ media, title }) {
 
   return (
     <div ref={box} className="lg:h-full lg:flex lg:flex-col">
-      {/* 모바일 이미지 번호: 사진 위 오른쪽에 고정, 숫자만 바뀜 */}
-      {count > 1 && (
-        <p className="lg:hidden mb-1 text-right">
-          {current + 1} / {count}
-        </p>
-      )}
+      {/* 모바일 이미지 번호: 사진 위 오른쪽에 고정, 숫자만 바뀜
+          1장뿐이면 번호 없이 같은 높이의 빈 줄 (키워드와 사진 사이를 한 줄 띄움) */}
+      <p className={`lg:hidden mb-1 text-right ${count > 1 ? "" : "invisible"}`} aria-hidden={count > 1 ? undefined : true}>
+        {count > 1 ? `${current + 1} / ${count}` : "\u00a0"}
+      </p>
       {/* overflow-x-clip: 옆으로 나간 장이 왼쪽 정보 칸 위로 보이지 않게 (아래 번호는 보이게 세로는 그대로) */}
       <div
         style={{ "--h": mobileHeight }}
