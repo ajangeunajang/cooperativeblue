@@ -12,7 +12,7 @@ export default {
         foreground: "var(--foreground)",
       },
       fontFamily: {
-        sans: ['var(--font-xanh-mono)', 'var(--font-nanum-myeongjo)', 'serif'],
+        sans: ['var(--font-xanh-mono)', '"Nanum Myeongjo KR"', 'serif'],
         pretendard: ['Pretendard', 'sans-serif'],
       },
     },

@@ -1,5 +1,6 @@
-import { Nanum_Myeongjo, Xanh_Mono } from "next/font/google";
+import { Xanh_Mono } from "next/font/google";
 
+import "./nanum-myeongjo.css";
 import "./globals.css";
 import Cursor from "./components/cursor";
 import Header from "./components/header";
@@ -11,13 +12,6 @@ const xanhMono = Xanh_Mono({
   weight: "400",
   style: ["normal", "italic"],
   subsets: ["latin"],
-});
-
-// 국문 서체: 나눔명조 (Xanh Mono에 한글이 없어 한글은 이 서체로 표시)
-const nanumMyeongjo = Nanum_Myeongjo({
-  variable: "--font-nanum-myeongjo",
-  weight: ["400", "700"],
-  preload: false, // 한글은 글자 범위별로 나눠 필요한 것만 받음
 });
 
 // 입력칸 포커스 시 iOS 자동 확대 방지 (iOS는 손가락 확대는 계속 허용)
@@ -48,7 +42,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ko" className={`${xanhMono.variable} ${nanumMyeongjo.variable}`}>
+    <html lang="ko" className={xanhMono.variable}>
       <body
         className={`text-[#00386C] scrollbar-hidden break-keep leading-snug font-[500] font-sans font-pretendard antialiased`}
       >

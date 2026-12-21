@@ -20,7 +20,7 @@ body {
   /* font-family: Arial, Helvetica, sans-serif; */
 }
 
-/* 국문: 나눔명조 (layout.js에서 불러옴, Xanh Mono에 없는 한글을 표시) */
+/* 국문: 나눔명조 (nanum-myeongjo.css, Xanh Mono에 없는 한글을 표시, 크기 95%) */
 
 ::selection {
   background: #fff;
