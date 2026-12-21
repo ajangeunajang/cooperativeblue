@@ -40,9 +40,9 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
           <h1>{project.title}</h1>
           {project.year && <p>{project.year}</p>}
           {credit && <p>{credit}</p>}
-          {/* 카테고리: 누르면 Works에서 해당 카테고리만 */}
+          {/* 카테고리: 한 줄에 하나씩, 누르면 Works에서 해당 카테고리만 */}
           {project.category?.length > 0 && (
-            <ul className="flex flex-wrap gap-x-3">
+            <ul>
               {project.category.map((c) => (
                 <li key={c}>
                   <Link href={`/works?category=${c}`}>
