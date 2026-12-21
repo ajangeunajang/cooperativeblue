@@ -9,6 +9,9 @@ export const metadata = {
   title: "Works — (cooperative) Blue",
 };
 
+// 마우스를 올리면 사진이 살짝 흐려짐 (마우스가 있는 기기에서만, 사진 자체에 줘서 Multiply 효과도 그대로)
+const HOVER = "transition-opacity duration-300 [@media(hover:hover)]:group-hover:opacity-70";
+
 export default async function WorksPage({ searchParams }) {
   // ?category=graphic 이면 해당 카테고리 프로젝트만 (상세 페이지의 키워드 링크)
   const { category } = await searchParams;
@@ -49,9 +52,9 @@ export default async function WorksPage({ searchParams }) {
           // inline-block w-full: Safari의 여러 단(columns)에서 단이 바뀌는 첫 항목이 사라지는 문제 방지
           <li key={src} className="inline-block w-full align-top break-inside-avoid mb-10 lg:mb-32">
             {/* scroll={false}: 시트가 화면 아래에서 올라오는 동안 목록 스크롤이 움직이지 않게 */}
-            <Link href={`/works/${slug}${index > 0 ? `?i=${index}` : ""}`} scroll={false} className="block">
+            <Link href={`/works/${slug}${index > 0 ? `?i=${index}` : ""}`} scroll={false} className="group block">
               {type === "video" ? (
-                <LazyVideo src={src} poster={poster} width={width} height={height} className={`w-full h-auto ${look}`} />
+                <LazyVideo src={src} poster={poster} width={width} height={height} className={`w-full h-auto ${look} ${HOVER}`} />
               ) : (
                 // 원본 크기로 자리를 미리 잡고 화면 폭에 맞춤
                 <Image
@@ -60,7 +63,7 @@ export default async function WorksPage({ searchParams }) {
                   height={height ?? 0}
                   alt={title}
                   sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                  className={`w-full h-auto ${look}`}
+                  className={`w-full h-auto ${look} ${HOVER}`}
                 />
               )}
             </Link>
