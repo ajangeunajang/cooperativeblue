@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Footer from "../components/footer";
 import LazyVideo from "../components/lazyVideo";
+import ZoomColumns from "../components/zoomColumns";
 import { mediaLook } from "../components/media";
 import { CATEGORY_LABELS, getProjects } from "../data/projects";
 
@@ -48,7 +49,8 @@ export default async function WorksPage({ searchParams }) {
           </Link>
         </p>
       )}
-      <ul className="columns-2 md:columns-3 lg:columns-4 gap-10 lg:gap-32">
+      {/* 핀치로 칼럼 수 조절 (벌리면 크게, 오므리면 작게) */}
+      <ZoomColumns className="columns-2 md:columns-3 lg:columns-4 gap-10 lg:gap-32">
         {items.map(({ index, type, src, poster, width, height, look, title, slug }) => (
           // inline-block w-full: Safari의 여러 단(columns)에서 단이 바뀌는 첫 항목이 사라지는 문제 방지
           <li key={src} className="inline-block w-full align-top break-inside-avoid mb-10 lg:mb-32">
@@ -70,7 +72,7 @@ export default async function WorksPage({ searchParams }) {
             </Link>
           </li>
         ))}
-      </ul>
+      </ZoomColumns>
 
       <Footer inline className="mt-10" />
     </main>
