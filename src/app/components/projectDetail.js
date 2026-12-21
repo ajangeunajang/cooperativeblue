@@ -30,7 +30,7 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
   return (
     // 데스크톱: 스크롤 없이 한 화면에 (왼쪽 정보 / 오른쪽 캐러셀)
     // 모바일: 위아래로 쌓고 스크롤 — 제목·키워드 → 이미지 → 설명 → 이전/다음 → 푸터 (order로 순서)
-    <div className="flex flex-col lg:h-full lg:grid lg:grid-cols-[20rem_1fr] lg:grid-rows-[1fr_auto_auto] lg:gap-x-12">
+    <div className="flex flex-col lg:h-full lg:grid lg:grid-cols-[18rem_1fr] lg:grid-rows-[1fr_auto_auto] lg:gap-x-12">
       {/* 닫기(X): 오른쪽 위, 메뉴와 내용 사이 */}
       <BackToWorks className="absolute right-4 top-9 lg:top-11" />
 
