@@ -35,34 +35,34 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
 
       {/* 프로젝트 정보: 설명이 길면 이 영역 안에서만 스크롤 */}
       <aside className="mb-10 lg:mb-0 lg:col-start-1 lg:row-start-1 lg:min-h-0 lg:overflow-y-auto scrollbar-hidden">
-        {/* 제목 바로 아래 연도, 그 아래 클라이언트·전시명 */}
+        {/* 제목 바로 아래 연도, 클라이언트·전시명, 키워드 (사이 여백 없이) */}
         <div className="mb-6">
           <h1>{project.title}</h1>
           {project.year && <p>{project.year}</p>}
           {credit && <p>{credit}</p>}
+          {/* 카테고리: 누르면 Works에서 해당 카테고리만 */}
+          {project.category?.length > 0 && (
+            <ul className="flex flex-wrap gap-x-3">
+              {project.category.map((c) => (
+                <li key={c}>
+                  <Link href={`/works?category=${c}`}>
+                    {CATEGORY_LABELS[c] ?? c} <span className="font-[Inter]">↗</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        {/* 웹사이트 링크: 새 탭에서 열림, 주소는 도메인만 보여줌 */}
+        {project.descriptionKo && <p className="mb-4 whitespace-pre-line">{project.descriptionKo}</p>}
+        {project.descriptionEn && <p className="mb-4 whitespace-pre-line">{project.descriptionEn}</p>}
+        {/* 웹사이트 링크: 설명 아래, 새 탭에서 열림, 주소는 도메인만 보여줌 */}
         {project.link && (
-          <p className="mb-6">
+          <p className="mb-4">
             <a href={project.link} target="_blank" rel="noopener noreferrer">
               {displayHost(project.link)} <span className="font-[Inter]">↗</span>
             </a>
           </p>
         )}
-        {/* 카테고리: 누르면 Works에서 해당 카테고리만 */}
-        {project.category?.length > 0 && (
-          <ul className="mb-6 flex flex-wrap gap-x-3">
-            {project.category.map((c) => (
-              <li key={c}>
-                <Link href={`/works?category=${c}`}>
-                  {CATEGORY_LABELS[c] ?? c} <span className="font-[Inter]">↗</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-        {project.descriptionKo && <p className="mb-4 whitespace-pre-line">{project.descriptionKo}</p>}
-        {project.descriptionEn && <p className="mb-4 whitespace-pre-line">{project.descriptionEn}</p>}
       </aside>
 
       {/* 미디어: Sanity에서 정한 순서대로 캐러셀 (남은 높이를 꽉 채움) */}
