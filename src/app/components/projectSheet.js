@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { INQUIRY_PATH } from "./inquiry";
 import { slideClass, useArrivalDirection } from "./pageDirection";
 
 const SheetContext = createContext(null);
@@ -16,7 +17,12 @@ export default function ProjectSheet({ slug, children }) {
   const [closing, setClosing] = useState(false);
   // 이전/다음으로 넘어온 경우: 시트는 그대로, 내용만 좌우로
   const direction = useArrivalDirection();
-  const open = pathname === `/works/${slug}`;
+  // Contact를 열어 주소가 /inquiry로 바뀌어도, 그 직전에 열려 있었으면 시트는 그대로
+  const wasOpen = useRef(false);
+  const open = pathname === `/works/${slug}` || (pathname === INQUIRY_PATH && wasOpen.current);
+  useEffect(() => {
+    if (pathname !== INQUIRY_PATH) wasOpen.current = pathname === `/works/${slug}`;
+  }, [pathname, slug]);
   // 시트를 연 순간의 목록 스크롤 위치 (닫은 뒤 되돌리기)
   const listScroll = useRef(typeof window === "undefined" ? 0 : window.scrollY);
 

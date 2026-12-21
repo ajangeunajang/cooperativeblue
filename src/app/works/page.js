@@ -21,6 +21,8 @@ export default async function WorksPage({ searchParams }) {
   const items = projects.flatMap((project) => {
     const featured = project.media.filter((m) => m.featured);
     return (featured.length ? featured : [project.media[0]]).map((m) => ({
+      // 프로젝트 안에서 몇 번째 미디어인지: 상세 캐러셀이 이 미디어부터 보이게
+      index: project.media.indexOf(m),
       type: m.type,
       src: m.url,
       poster: m.poster,
@@ -43,10 +45,11 @@ export default async function WorksPage({ searchParams }) {
         </p>
       )}
       <ul className="columns-2 md:columns-3 lg:columns-4 gap-10 lg:gap-32">
-        {items.map(({ type, src, poster, width, height, look, title, slug }) => (
-          <li key={src} className="break-inside-avoid mb-10 lg:mb-32">
+        {items.map(({ index, type, src, poster, width, height, look, title, slug }) => (
+          // inline-block w-full: Safari의 여러 단(columns)에서 단이 바뀌는 첫 항목이 사라지는 문제 방지
+          <li key={src} className="inline-block w-full align-top break-inside-avoid mb-10 lg:mb-32">
             {/* scroll={false}: 시트가 화면 아래에서 올라오는 동안 목록 스크롤이 움직이지 않게 */}
-            <Link href={`/works/${slug}`} scroll={false} className="block">
+            <Link href={`/works/${slug}${index > 0 ? `?i=${index}` : ""}`} scroll={false} className="block">
               {type === "video" ? (
                 <LazyVideo src={src} poster={poster} width={width} height={height} className={`w-full h-auto ${look}`} />
               ) : (

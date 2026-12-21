@@ -1,15 +1,16 @@
 'use client'
 
-import { useState } from "react";
 import ContactForm from "./contactForm";
+import { useInquiry } from "./inquiry";
 
+// 열면 주소가 /inquiry로 바뀜 (모바일 Contact와 같은 주소)
 export default function Contact() {
-  const [open, setOpen] = useState(false);
+  const { isOpen: open, toggle } = useInquiry();
 
   return (
     <>
       <button
-        onClick={() => setOpen(!open)}
+        onClick={toggle}
         className="pointer-events-auto inline-block pl-10 border-l border-[#00386C] focus:outline-none"
       >
         Contact

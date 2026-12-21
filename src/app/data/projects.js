@@ -2,12 +2,15 @@
 // 편집 후 최대 60초 안에 사이트에 반영 (재배포 불필요)
 
 // 카테고리 값 → 화면에 보이는 이름 (Studio의 Category 목록과 같게)
+// 값(graphic 등)은 Sanity에 저장된 그대로, 보이는 이름만 바꿈
 export const CATEGORY_LABELS = {
-  graphic: "Graphic",
-  web: "Web",
-  identity: "Identity",
-  editorial: "Editorial",
-  motion: "Motion",
+  graphic: "Graphic Design",
+  identity: "Visual Identity",
+  editorial: "Editorial Design",
+  web: "Web Design",
+  brand: "Brand Design",
+  webdev: "Web Development",
+  motion: "Motion Graphic",
   exhibition: "Exhibition",
   performance: "Performance",
 };

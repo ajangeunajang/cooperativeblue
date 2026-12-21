@@ -11,6 +11,12 @@ export default function ProjectCarousel({ media, title }) {
   const count = media.length;
   const go = (step) => setCurrent((i) => (i + step + count) % count);
 
+  // Works에서 누른 미디어부터 보이게 (?i=2 → 세 번째)
+  useEffect(() => {
+    const i = Number(new URLSearchParams(window.location.search).get("i"));
+    if (Number.isInteger(i) && i > 0 && i < count) setCurrent(i);
+  }, [count]);
+
   useEffect(() => {
     const onKey = (e) => {
       if (e.target.closest?.("input, textarea")) return;

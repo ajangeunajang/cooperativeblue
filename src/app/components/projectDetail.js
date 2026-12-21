@@ -35,10 +35,11 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
 
       {/* 프로젝트 정보: 설명이 길면 이 영역 안에서만 스크롤 */}
       <aside className="mb-10 lg:mb-0 lg:col-start-1 lg:row-start-1 lg:min-h-0 lg:overflow-y-auto scrollbar-hidden">
-        <h1 className="mb-6">{project.title}</h1>
+        {/* 제목 바로 아래 연도, 그 아래 클라이언트·전시명 */}
         <div className="mb-6">
-          {credit && <p>{credit}</p>}
+          <h1>{project.title}</h1>
           {project.year && <p>{project.year}</p>}
+          {credit && <p>{credit}</p>}
         </div>
         {/* 웹사이트 링크: 새 탭에서 열림, 주소는 도메인만 보여줌 */}
         {project.link && (
@@ -69,11 +70,12 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
         <ProjectCarousel media={project.media} title={project.title} />
       </div>
 
-      {/* 이전 / 다음 프로젝트: 데스크톱에선 이미지 칸 폭 안에 (왼쪽 끝 / 오른쪽 끝), 위에 1px 구분선 */}
-      <nav className="mt-10 lg:mt-6 pt-2 border-t border-[#00386C] lg:col-start-2 lg:row-start-2 flex justify-between gap-6">
+      {/* 이전 / 다음 프로젝트: 데스크톱에선 이미지 칸 폭 안에 (왼쪽 끝 / 오른쪽 끝), 위에 1px 구분선
+          모바일에선 처음부터 보이도록 화면 아래에 붙어 있다가(sticky), 끝까지 내리면 제자리에 */}
+      <nav className="sticky bottom-0 z-[1] mt-10 pt-2 pb-8 bg-[#e9e9e9] border-t border-[#00386C] lg:static lg:mt-6 lg:pb-0 lg:bg-transparent lg:col-start-2 lg:row-start-2 flex justify-between gap-6">
         {prev ? (
           <DirectionLink direction="prev" hard={!inSheet} href={`/works/${prev.slug}`}>
-            Prev:
+            <span className="font-[Inter]">↖</span> Prev:
             <br />
             {prev.title}
           </DirectionLink>
@@ -82,16 +84,16 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
         )}
         {next && (
           <DirectionLink direction="next" hard={!inSheet} href={`/works/${next.slug}`} className="text-right">
-            Next:
+            Next: <span className="font-[Inter]">↗</span>
             <br />
             {next.title}
           </DirectionLink>
         )}
       </nav>
 
-      {/* 푸터: 데스크톱에선 왼쪽 설명 칸 안, 이전/다음과 같은 줄 / 모바일에선 그 아래
+      {/* 푸터: 데스크톱에선 왼쪽 설명 칸 안, 이전/다음과 같은 줄 / 모바일에선 그 아래 (간격은 이전/다음의 pb-8)
           (데스크톱에선 구분선 없이 이전/다음 글자와 높이만 맞춤: 투명 선 + 같은 여백) */}
-      <Footer inline className="mt-8 lg:mt-6 lg:pt-2 lg:border-t lg:border-transparent lg:col-start-1 lg:row-start-2" />
+      <Footer inline className="lg:mt-6 lg:pt-2 lg:border-t lg:border-transparent lg:col-start-1 lg:row-start-2" />
     </div>
   );
 }

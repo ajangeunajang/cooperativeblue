@@ -67,11 +67,13 @@ export const project = defineType({
       options: {
         layout: "grid",
         list: [
-          { title: "Graphic", value: "graphic" },
-          { title: "Web", value: "web" },
-          { title: "Identity", value: "identity" },
-          { title: "Editorial", value: "editorial" },
-          { title: "Motion", value: "motion" },
+          { title: "Graphic Design", value: "graphic" },
+          { title: "Visual Identity", value: "identity" },
+          { title: "Editorial Design", value: "editorial" },
+          { title: "Web Design", value: "web" },
+          { title: "Brand Design", value: "brand" },
+          { title: "Web Development", value: "webdev" },
+          { title: "Motion Graphic", value: "motion" },
           { title: "Exhibition", value: "exhibition" },
           { title: "Performance", value: "performance" },
         ],
