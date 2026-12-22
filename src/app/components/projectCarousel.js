@@ -73,10 +73,11 @@ export default function ProjectCarousel({ media, title }) {
       <p className={`lg:hidden mb-1 text-right ${count > 1 ? "" : "invisible"}`} aria-hidden={count > 1 ? undefined : true}>
         {count > 1 ? `${current + 1} / ${count}` : "\u00a0"}
       </p>
-      {/* overflow-x-clip: 옆으로 나간 장이 왼쪽 정보 칸 위로 보이지 않게 (아래 번호는 보이게 세로는 그대로) */}
+      {/* overflow-x-clip: 옆으로 나간 장이 왼쪽 정보 칸 위로 보이지 않게 (아래 번호는 보이게 세로는 그대로)
+          모바일은 화면 폭 전체(-mx-4): Prev / Next가 화면 끝에 붙고, 사진은 px-4로 원래 자리 */}
       <div
         style={{ "--h": mobileHeight }}
-        className="relative w-full h-[var(--h)] transition-[height] duration-[600ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] lg:transition-none lg:h-auto lg:flex-1 lg:min-h-0 overflow-x-clip"
+        className="relative -mx-4 lg:mx-0 h-[var(--h)] transition-[height] duration-[600ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] lg:transition-none lg:h-auto lg:flex-1 lg:min-h-0 overflow-x-clip"
       >
         {media.map((m, index) => {
           // 크기 정보가 있으면 미디어 크기의 상자를 만들어 그 안에 미디어
@@ -89,7 +90,7 @@ export default function ProjectCarousel({ media, title }) {
               key={m.url}
               style={{ ...FIT_BOX, ...slideStyle(index) }}
               // Multiply는 이 상자에 (크기 맞춤 상자는 따로 그려져 안쪽 미디어만으론 배경과 섞이지 않음)
-              className={`absolute inset-0 flex items-start justify-center ${m.multiply ? MULTIPLY : ""}`}
+              className={`absolute inset-0 px-4 lg:px-0 flex items-start justify-center ${m.multiply ? MULTIPLY : ""}`}
               aria-hidden={index !== current}
             >
               <div className={`relative ${sized ? "" : "w-full h-full"}`} style={sized ? fit.style : undefined}>

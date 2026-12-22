@@ -42,7 +42,7 @@ export default function Carousel({ className, projects }) {
     {/* 모바일 Prev / Next: 화면에 고정, 하단 메뉴(Contact·About·Works)와 같은 글자 크기·반전 효과, 글자만 양끝에
         이미지가 1장인 프로젝트에선 숨김 */}
     <div
-      className={`lg:hidden fixed inset-x-0 top-1/2 -translate-y-1/2 z-10 flex justify-between px-4 pointer-events-none text-[0.8rem] ${INVERT_BLUE} ${
+      className={`lg:hidden fixed inset-x-0 top-1/2 -translate-y-1/2 z-10 flex justify-between pointer-events-none text-[0.8rem] ${INVERT_BLUE} ${
         projects[visible]?.media.length > 1 ? "" : "invisible"
       }`}
     >
