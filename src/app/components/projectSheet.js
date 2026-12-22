@@ -69,7 +69,7 @@ export default function ProjectSheet({ slug, children }) {
     <SheetContext.Provider value={close}>
       <div
         ref={sheetRef}
-        className={`fixed inset-0 z-[5] overflow-y-auto overflow-x-hidden lg:overflow-hidden bg-[#e9e9e9]/50 backdrop-blur-md ${closing ? "sheet-down" : direction ? "" : "sheet-up"}`}
+        className={`fixed inset-0 z-[5] overflow-y-auto overflow-x-hidden lg:overflow-hidden bg-paper/50 backdrop-blur-md ${closing ? "sheet-down" : direction ? "" : "sheet-up"}`}
         onAnimationEnd={(e) => closing && e.target === e.currentTarget && finishClose()}
       >
         <div className={`min-h-full lg:h-full ${slideClass(direction)}`}>{children}</div>

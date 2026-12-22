@@ -5,6 +5,7 @@ import Link from "next/link";
 import ContactForm from "./contactForm";
 import { CloseIcon } from "./backToWorks";
 import { INVERT_BLUE } from "./media";
+import ThemeToggle from "./themeToggle";
 import { useInquiry } from "./inquiry";
 
 export default function NavMobile() {
@@ -29,7 +30,7 @@ export default function NavMobile() {
           closing ? "sheet-down" : "sheet-up"
         }`}
       >
-        <ContactForm className="h-full overflow-y-auto p-4 bg-[#e9e9e9]/50 backdrop-blur-md" />
+        <ContactForm className="h-full overflow-y-auto p-4 bg-paper/50 backdrop-blur-md" />
         {/* 닫기(X): 상세 페이지와 같은 1px 선 */}
         <button type="button" onClick={closeContact} aria-label="Close" className="absolute right-4 top-4 block p-2 -m-2">
           <CloseIcon />
@@ -51,6 +52,8 @@ export default function NavMobile() {
       </li>
       <li className="fixed bottom-0 pointer-events-auto right-0 pr-4 z-4">
         <Link href='/works' className="pl-8 border-l border-current">Works</Link>
+        {/* Works 세로선 왼쪽 (손가락으로 누르기 쉽게 위로 넓게) */}
+        <ThemeToggle className="absolute right-full bottom-0 w-10 h-10 pt-[calc(2.5rem-1lh)]" />
       </li>
       </ol>
     </>

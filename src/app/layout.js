@@ -40,12 +40,16 @@ export const metadata = {
   },
 };
 
+// 저장해 둔 어두운 배경을 화면이 그려지기 전에 적용 (밝은 배경이 번쩍이지 않게)
+const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="ko" className={xanhMono.variable}>
+    <html lang="ko" className={xanhMono.variable} suppressHydrationWarning>
       <body
-        className={`text-[#00386C] scrollbar-hidden break-keep leading-snug font-[500] font-sans font-pretendard antialiased`}
+        className={`text-ink scrollbar-hidden break-keep leading-snug font-[500] font-sans font-pretendard antialiased`}
       >
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* 앞에 있는 서체 sans 가 적용됨.. */}
         {children}
         {/* 페이지를 이동해도 유지되도록 공통 레이아웃에 둠 (Contact 폼 상태 포함) */}

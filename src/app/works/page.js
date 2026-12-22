@@ -44,7 +44,7 @@ export default async function WorksPage({ searchParams }) {
       {activeCategory && (
         <p className="mb-10 text-[0.8rem]">
           {CATEGORY_LABELS[activeCategory]}{" "}
-          <Link href="/works" className="text-[#00386C]/50">
+          <Link href="/works" className="text-ink/50">
             × All works
           </Link>
         </p>

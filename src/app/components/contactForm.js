@@ -7,7 +7,7 @@ const MAX_FILE_SIZE = 4 * 1024 * 1024;
 
 // iOS는 16px 미만 입력칸에 포커스하면 화면을 확대해서 모바일에선 16px
 const inputClass =
-  "w-full text-base lg:text-[0.8rem] bg-transparent border-b border-[#00386C] py-1 placeholder:text-[#00386C]/50 focus:outline-none rounded-none";
+  "w-full text-base lg:text-[0.8rem] bg-transparent border-b border-ink py-1 placeholder:text-ink/50 focus:outline-none rounded-none";
 
 export default function ContactForm({ className = "", draggable = false, open, onClose }) {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error | tooLarge
@@ -109,7 +109,7 @@ export default function ContactForm({ className = "", draggable = false, open, o
       <input name="schedule" placeholder="Timeline" className={inputClass} />
       <input name="link" type="url" placeholder="Reference link (Drive, Dropbox…)" className={inputClass} />
       <textarea name="message" required rows={4} placeholder="Message *" className={`${inputClass} resize-none`} />
-      <label className={`${inputClass} cursor-pointer truncate ${fileName ? "" : "text-[#00386C]/50"}`}>
+      <label className={`${inputClass} cursor-pointer truncate ${fileName ? "" : "text-ink/50"}`}>
         {fileName || "Attach file (max 4MB)"}
         <input
           type="file"

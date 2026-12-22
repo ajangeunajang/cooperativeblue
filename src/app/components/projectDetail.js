@@ -79,7 +79,7 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
 
       {/* 이전 / 다음 프로젝트: 위에 1px 구분선
           모바일: 설명 아래, 왼쪽 끝 / 오른쪽 끝 · 데스크톱: 왼쪽 칸 아래(copyright 위)에 위아래로 쌓음 */}
-      <nav className="cursor-white order-4 mt-6 pt-2 border-t border-[#00386C] lg:col-start-1 lg:row-start-2 flex justify-between gap-6 lg:flex-col lg:justify-start lg:gap-[1lh]">
+      <nav className="cursor-white order-4 mt-6 pt-2 border-t border-ink lg:col-start-1 lg:row-start-2 flex justify-between gap-6 lg:flex-col lg:justify-start lg:gap-[1lh]">
         {prev ? (
           <DirectionLink direction="prev" hard={!inSheet} href={`/works/${prev.slug}`}>
             <span className="font-[Inter]">↖</span> Prev:

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -24,13 +23,13 @@ export default function Header() {
         }
       }}
     >
-      <Image
-        src="/img/logo.svg"
-        width={300}
-        height={100}
-        alt="Logo"
-        className="fixed top-0 z-10"
-        priority
+      {/* 로고 모양대로 글자색을 채움 (어두운 배경에선 색이 바뀌어야 해서 이미지 대신 mask)
+          cursor-white: 이미지 위에서처럼 커서가 흰색 */}
+      <span
+        role="img"
+        aria-label="Logo"
+        className="invert-dark cursor-white fixed top-0 z-10 w-[300px] aspect-[927.15/117.57] bg-ink"
+        style={{ mask: "url(/img/logo.svg) center / contain no-repeat", WebkitMask: "url(/img/logo.svg) center / contain no-repeat" }}
       />
     </Link>
   );
