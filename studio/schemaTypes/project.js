@@ -79,8 +79,20 @@ export const project = defineType({
         ],
       },
     }),
-    defineField({ name: "descriptionKo", title: "Description (KO)", type: "text", rows: 4 }),
-    defineField({ name: "descriptionEn", title: "Description (EN)", type: "text", rows: 4 }),
+    defineField({
+      name: "descriptionKo",
+      title: "Description (KO)",
+      description: "복사해서 쓰기: «전시·공연 제목»  〈작품 제목〉  ‘강조’  “인용”",
+      type: "text",
+      rows: 4,
+    }),
+    defineField({
+      name: "descriptionEn",
+      title: "Description (EN)",
+      description: "복사해서 쓰기: «Exhibition»  〈Work〉  ‘emphasis’  “quote”  it’s",
+      type: "text",
+      rows: 4,
+    }),
     defineField({
       name: "media",
       title: "Media",
