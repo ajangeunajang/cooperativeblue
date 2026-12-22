@@ -70,14 +70,16 @@
 }
 
 /* 어두운 배경에 곱하면 사진이 까맣게 묻히므로 Multiply는 밝을 때만
-   밝아질 때는 배경이 다 밝아진 뒤에 켜서 사진이 까매졌다 나타나지 않게 함 */
+   밝아질 때는 배경이 다 밝아진 뒤에 켜서 사진이 까매졌다 나타나지 않게 함
+   (transition은 통째로 덮어쓰므로 Works 호버의 흑백·투명도·움직임도 함께 적음) */
 .mix-blend-multiply {
-  transition: mix-blend-mode 0s var(--theme-fade) allow-discrete;
+  --hover-fade: filter 0.3s ease-out, opacity 0.3s ease-out, transform 0.3s ease-out;
+  transition: var(--hover-fade), mix-blend-mode 0s var(--theme-fade) allow-discrete;
 }
 
 [data-theme="dark"] .mix-blend-multiply {
   mix-blend-mode: normal;
-  transition: none;
+  transition: var(--hover-fade);
 }
 
 body {
