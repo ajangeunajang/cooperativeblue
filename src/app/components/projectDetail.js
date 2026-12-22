@@ -100,7 +100,7 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
       </nav>
 
       {/* 푸터: 이전/다음 아래 (데스크톱에선 왼쪽 칸 맨 아래) */}
-      <Footer inline className="order-5 mt-8 lg:mt-6 lg:col-start-1 lg:row-start-3" />
+      <Footer inline twoLines className="order-5 mt-8 lg:mt-6 lg:col-start-1 lg:row-start-3" />
     </div>
   );
 }

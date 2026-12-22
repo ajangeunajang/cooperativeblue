@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
+// twoLines: 데스크톱에서 두 줄로 (상세 페이지의 좁은 왼쪽 칸)
 // inline: Works처럼 일반 페이지 맨 아래에 두는 경우 (메인의 자동 스크롤 없음)
-export default function Footer({ className = "", inline = false }) {
+export default function Footer({ className = "", inline = false, twoLines = false }) {
   const footerRef = useRef(null);
   const [footerVisible, setFooterVisible] = useState(false);
 
@@ -47,8 +48,7 @@ export default function Footer({ className = "", inline = false }) {
       ref={footerRef}
       className={`${className} ${inline ? "" : "absolute top-[100%] left-0 p-4"} text-[0.8rem] w-full`}
     >
-      {/* 데스크톱에서만 두 줄 (모바일은 한 줄) */}
-      © 2023 Cooperative Blue. <br className="hidden lg:inline" />
+      © 2023 Cooperative Blue. {twoLines && <br className="hidden lg:inline" />}
       All rights reserved.
     </footer>
   );
