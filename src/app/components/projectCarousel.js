@@ -73,7 +73,7 @@ export default function ProjectCarousel({ media, title }) {
       <p className={`lg:hidden mb-1 text-right ${count > 1 ? "" : "invisible"}`} aria-hidden={count > 1 ? undefined : true}>
         {count > 1 ? `${current + 1} / ${count}` : "\u00a0"}
       </p>
-      {/* overflow-x-clip: 옆으로 나간 장이 왼쪽 정보 칸 위로 보이지 않게 (아래 번호는 보이게 세로는 그대로)
+      {/* overflow-x-clip: 옆으로 나간 장이 왼쪽 정보 칸 위로 보이지 않게
           모바일은 화면 폭 전체(-mx-4): Prev / Next가 화면 끝에 붙고, 사진은 px-4로 원래 자리 */}
       <div
         style={{ "--h": mobileHeight }}
@@ -112,21 +112,6 @@ export default function ProjectCarousel({ media, title }) {
           );
         })}
 
-        {/* 데스크톱 이미지 번호: 사진과 같이 움직이지 않고 제자리에서 숫자만 바뀜
-            지금 사진과 같은 크기의 빈 상자를 겹쳐 그 오른쪽 아래에 */}
-        {count > 1 && (
-          <div style={FIT_BOX} className="absolute inset-0 hidden lg:flex items-start justify-center pointer-events-none">
-            <div
-              className={`relative ${media[current].width && media[current].height ? "" : "w-full h-full"}`}
-              style={fitMedia(media[current]).style}
-            >
-              <p className="absolute top-full right-0 mt-3 whitespace-nowrap">
-                {current + 1} / {count}
-              </p>
-            </div>
-          </div>
-        )}
-
         {count > 1 && (
           <>
             <button
@@ -147,11 +132,13 @@ export default function ProjectCarousel({ media, title }) {
         )}
       </div>
 
-      {/* 데스크톱: 이미지 아래로 내려간 번호가 들어갈 자리 */}
+      {/* 데스크톱 이미지 번호: 메인처럼 화면 아래 가운데에 고정, 숫자만 바뀜 (h-7: 사진과 겹치지 않게 비워 둔 자리) */}
       {count > 1 && (
-        <p className="hidden lg:block mt-3 invisible" aria-hidden="true">
-          0
-        </p>
+        <div className="hidden lg:block h-7 shrink-0">
+          <p className="fixed bottom-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none whitespace-nowrap">
+            {current + 1} / {count}
+          </p>
+        </div>
       )}
     </div>
   );
