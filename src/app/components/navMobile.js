@@ -1,22 +1,16 @@
 'use client'
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import CopyEmail from "./copyEmail";
 import ContactForm from "./contactForm";
 import { CloseIcon } from "./backToWorks";
 import { INVERT_BLUE } from "./media";
 import { useInquiry } from "./inquiry";
 
 export default function NavMobile() {
-  const [active, setActive] = useState(null);
   // Contact는 주소(/inquiry)로 열고 닫음, 닫을 땐 아래로 내려간 뒤 사라짐
   const inquiry = useInquiry();
   const [closing, setClosing] = useState(false);
-
-  const toggleContent = (section) => {
-    setActive(active === section ? null : section);
-  };
 
   const closeContact = () => {
     setClosing(true);
@@ -25,11 +19,6 @@ export default function NavMobile() {
       inquiry.close();
     }, 500);
   };
-
-  // Contact를 열면 About은 닫음
-  useEffect(() => {
-    if (inquiry.isOpen) setActive(null);
-  }, [inquiry.isOpen]);
 
   return (
     <>
@@ -58,27 +47,7 @@ export default function NavMobile() {
         </button>
       </li>
       <li className="fixed bottom-0 pointer-events-auto left-[35%] z-3">
-        {active === "about" && (
-          <div className="opacity-100 transition-opacity duration-500">
-            <p className="whitespace-nowrap">
-              Graphic + Web + Design
-              <br />
-              based in Seoul and Daejeon, KR
-            </p>
-            <div className="mt-[1lh] whitespace-nowrap">
-              <CopyEmail />
-              <Link href="https://www.instagram.com/ajangeunajang/" passHref>
-                <span className="font-[Inter]">↗</span> instagram
-              </Link>
-            </div>
-          </div>
-        )}
-        <button
-          onClick={() => toggleContent("about")}
-          className="pl-8 border-l border-current focus:outline-none"
-        >
-          About
-        </button>
+        <Link href="/about" className="pl-8 border-l border-current">About</Link>
       </li>
       <li className="fixed bottom-0 pointer-events-auto right-0 pr-4 z-4">
         <Link href='/works' className="pl-8 border-l border-current">Works</Link>
