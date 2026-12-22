@@ -2,6 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 색 변수를 숫자로 등록해야 배경을 바꿀 때 중간색을 거쳐 서서히 넘어감 (미지원 브라우저는 바로 바뀜) */
+@property --paper {
+  syntax: "<number>+";
+  inherits: true;
+  initial-value: 233 233 233;
+}
+
+@property --ink {
+  syntax: "<number>+";
+  inherits: true;
+  initial-value: 0 56 108;
+}
+
+@property --ink-invert {
+  syntax: "<number>+";
+  inherits: true;
+  initial-value: 233 177 125;
+}
+
+@property --skeleton {
+  syntax: "<number>+";
+  inherits: true;
+  initial-value: 0 0 0;
+}
+
 /* 사이트 색 (Tailwind: ink, paper, ink-invert). 기기의 다크 모드와 상관없이 기본은 밝은 회색
    ink-invert: difference로 겹쳤을 때 배경 위에서 정확히 ink가 되는 색 (밝을 때 paper - ink, 어두울 때 paper + ink) */
 :root {
@@ -10,6 +35,9 @@
   --ink: 0 56 108; /* #00386C */
   --ink-invert: 233 177 125;
   --skeleton: 0 0 0;
+  --theme-fade: 0.8s; /* 배경색 토글 전환 시간 */
+  transition: --paper var(--theme-fade) ease-in-out, --ink var(--theme-fade) ease-in-out,
+    --ink-invert var(--theme-fade) ease-in-out, --skeleton var(--theme-fade) ease-in-out;
 }
 
 /* 메뉴의 해 모양 버튼(themeToggle.js)으로 켠 어두운 배경 */
@@ -41,9 +69,15 @@
   mix-blend-mode: difference;
 }
 
-/* 어두운 배경에 곱하면 사진이 까맣게 묻히므로 Multiply는 밝을 때만 */
+/* 어두운 배경에 곱하면 사진이 까맣게 묻히므로 Multiply는 밝을 때만
+   밝아질 때는 배경이 다 밝아진 뒤에 켜서 사진이 까매졌다 나타나지 않게 함 */
+.mix-blend-multiply {
+  transition: mix-blend-mode 0s var(--theme-fade) allow-discrete;
+}
+
 [data-theme="dark"] .mix-blend-multiply {
   mix-blend-mode: normal;
+  transition: none;
 }
 
 body {
@@ -143,6 +177,10 @@ input:-webkit-autofill:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --theme-fade: 0s;
+  }
+
   .slide-from-right,
   .slide-from-left,
   .sheet-up,
