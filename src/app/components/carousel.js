@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import LazyVideo from "./lazyVideo";
 import { FIT_BOX, INVERT_BLUE, MULTIPLY, fitMedia, mediaLook } from "./media";
@@ -9,6 +9,9 @@ export default function Carousel({ className, projects }) {
   // 지금 화면에 보이는 프로젝트 (모바일 고정 Prev / Next를 보일지, 무엇을 넘길지)
   const [visible, setVisible] = useState(0);
   const goRefs = useRef([]); // 프로젝트별 go(step)
+  // 프로젝트별 지금 이미지 순서 (고정된 번호에 표시)
+  const [currents, setCurrents] = useState({});
+  const onCurrent = useCallback((id, current) => setCurrents((x) => ({ ...x, [id]: current })), []);
 
   // 한 프로젝트 = 한 화면 높이라 스크롤 위치로 바로 알 수 있음
   const visibleIndex = () => {
@@ -19,6 +22,8 @@ export default function Carousel({ className, projects }) {
   if (!projects || projects.length === 0) {
     return <div>No media available</div>;
   }
+
+  const visibleCount = projects[visible]?.media.length ?? 0;
 
   return (
     <>
@@ -35,15 +40,23 @@ export default function Carousel({ className, projects }) {
     >
       {/* 프로젝트 하나 = 캐러셀 한 화면 */}
       {projects.map((project, pageIndex) => (
-        <CarouselPage key={pageIndex} id={pageIndex} media={project.media} title={project.title} goRefs={goRefs} />
+        <CarouselPage key={pageIndex} id={pageIndex} media={project.media} title={project.title} goRefs={goRefs} onCurrent={onCurrent} />
       ))}
     </div>
+
+    {/* 이미지 번호: 화면 아래 가운데에 고정, 스크롤하거나 넘기면 숫자만 바뀜 (모바일은 하단 메뉴 위)
+        스크롤 중 사진이 뒤로 지나가도 보이게 반전, 이미지가 1장인 프로젝트에선 숨김 */}
+    {visibleCount > 1 && (
+      <p className={`fixed bottom-10 lg:bottom-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none whitespace-nowrap text-[0.8rem] ${INVERT_BLUE}`}>
+        {(currents[visible] ?? 0) + 1} / {visibleCount}
+      </p>
+    )}
 
     {/* 모바일 Prev / Next: 화면에 고정, 하단 메뉴(Contact·About·Works)와 같은 글자 크기·반전 효과, 글자만 양끝에
         이미지가 1장인 프로젝트에선 숨김 */}
     <div
       className={`lg:hidden fixed inset-x-0 top-1/2 -translate-y-1/2 z-10 flex justify-between pointer-events-none text-[0.8rem] ${INVERT_BLUE} ${
-        projects[visible]?.media.length > 1 ? "" : "invisible"
+        visibleCount > 1 ? "" : "invisible"
       }`}
     >
       {[["Prev", -1], ["Next", 1]].map(([label, step]) => (
@@ -62,13 +75,14 @@ export default function Carousel({ className, projects }) {
 }
 
 // 한 프로젝트의 화면: 좌우로 슬라이드하며 넘김 (화면 왼쪽·오른쪽 누르기, 모바일은 스와이프도)
-function CarouselPage({ id, media, title, goRefs }) {
+function CarouselPage({ id, media, title, goRefs, onCurrent }) {
   const count = media.length;
   const { current, go, slideStyle } = useSlides(count);
 
   useEffect(() => {
     goRefs.current[id] = go;
   });
+  useEffect(() => onCurrent(id, current), [id, current, onCurrent]);
 
   // 모바일 스와이프: 가로로 40px 넘게 밀면 이전/다음 (세로 스크롤은 그대로)
   const touchStart = useRef(null);
@@ -117,13 +131,6 @@ function CarouselPage({ id, media, title, goRefs }) {
           )}
         </Frame>
       ))}
-
-      {/* 이미지 번호: 사진 크기와 상관없이 화면 아래 가운데에 고정, 숫자만 바뀜 (모바일은 하단 메뉴 위) */}
-      {count > 1 && (
-        <p className="pointer-events-none absolute bottom-10 lg:bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-[0.8rem]">
-          {current + 1} / {count}
-        </p>
-      )}
 
       {/* 이전/다음 버튼: 2장 이상일 때만 (1장이면 화살표 커서도 없음) */}
       {count > 1 && (
