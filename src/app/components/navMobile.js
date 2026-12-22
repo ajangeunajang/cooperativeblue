@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import ContactForm from "./contactForm";
 import { CloseIcon } from "./backToWorks";
 import { INVERT_BLUE } from "./media";
@@ -11,6 +12,7 @@ import { useInquiry } from "./inquiry";
 export default function NavMobile() {
   // Contact는 주소(/inquiry)로 열고 닫음, 닫을 땐 아래로 내려간 뒤 사라짐
   const inquiry = useInquiry();
+  const isDetail = usePathname().startsWith("/works/");
   const [closing, setClosing] = useState(false);
 
   const closeContact = () => {
@@ -36,6 +38,15 @@ export default function NavMobile() {
           <CloseIcon />
         </button>
       </div>
+
+      {/* 상세에서만: 메뉴 뒤로 글이 지나갈 때 겹쳐 보이지 않게, 위로 갈수록 옅어지는 배경색 + blur
+          시트보다 위, 메뉴보다 아래 (메뉴 안에 넣으면 메뉴의 반전 효과에 섞임) */}
+      {isDetail && (
+        <div
+          aria-hidden="true"
+          className="lg:hidden fixed inset-x-0 -bottom-2 h-[4.5rem] z-10 pointer-events-none bg-gradient-to-t from-paper from-35% to-paper/0 backdrop-blur-sm [mask-image:linear-gradient(to_top,black_45%,transparent)]"
+        />
+      )}
 
       {/* 아래 메뉴: 반전(difference)이라 배경 위에선 파란색, 이미지 위에서도 보임 */}
       <ol className={`lg:hidden w-screen h-screen fixed z-20 pointer-events-none text-[0.8rem] ${INVERT_BLUE}`}>
