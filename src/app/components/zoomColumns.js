@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useMagneticItems } from "./magneticItems";
 
 // Works 썸네일 목록: 핀치(두 손가락 벌리기·오므리기)로 칼럼 수를 바꿈
 // 벌리면 칼럼이 줄어 썸네일이 커지고, 오므리면 칼럼이 늘어 작아짐
@@ -22,6 +23,7 @@ const gapFor = (cols) => (isMobile() ? 40 : window.innerWidth < 1024 ? 40 : cols
 
 export default function ZoomColumns({ className = "", children }) {
   const ref = useRef(null);
+  useMagneticItems(ref);
   const [cols, setCols] = useState(null); // null: 기본(className의 칼럼)
   const before = useRef(null); // 칼럼이 바뀌기 직전 각 썸네일 위치 (부드럽게 옮기기용)
 

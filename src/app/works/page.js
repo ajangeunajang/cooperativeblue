@@ -11,8 +11,9 @@ export const metadata = {
 };
 
 // 마우스를 올리면 사진이 흑백 + 투명도 25%로 (마우스가 있는 기기에서만)
+// transform: 커서 쪽으로 살짝 끌려오는 움직임 (magneticItems.js)
 const HOVER =
-  "transition-[filter,opacity] duration-300 [@media(hover:hover)]:group-hover:grayscale [@media(hover:hover)]:group-hover:opacity-25";
+  "transition-[filter,opacity,transform] ease-out duration-300 [@media(hover:hover)]:group-hover:grayscale [@media(hover:hover)]:group-hover:opacity-25";
 
 export default async function WorksPage({ searchParams }) {
   // ?category=graphic 이면 해당 카테고리 프로젝트만 (상세 페이지의 키워드 링크)
