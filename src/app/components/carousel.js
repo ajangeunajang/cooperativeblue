@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import LazyVideo from "./lazyVideo";
+import MediaImage from "./mediaImage";
 import { FIT_BOX, INVERT_BLUE, MULTIPLY, fitMedia, mediaLook } from "./media";
 import { useSlides } from "./useSlides";
 
@@ -120,7 +120,7 @@ function CarouselPage({ id, media, title, goRefs, onCurrent }) {
           {m.type === "video" ? (
             <LazyVideo className={mediaClass(m)} src={m.url} poster={m.poster} active={index === current} />
           ) : (
-            <Image
+            <MediaImage
               className={mediaClass(m)}
               src={m.url}
               width={m.width}

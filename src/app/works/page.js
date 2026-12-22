@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import Footer from "../components/footer";
 import LazyVideo from "../components/lazyVideo";
+import MediaImage from "../components/mediaImage";
 import ZoomColumns from "../components/zoomColumns";
 import { mediaLook } from "../components/media";
 import { CATEGORY_LABELS, getProjects } from "../data/projects";
@@ -60,7 +60,7 @@ export default async function WorksPage({ searchParams }) {
                 <LazyVideo src={src} poster={poster} width={width} height={height} className={`w-full h-auto ${look} ${HOVER}`} />
               ) : (
                 // 원본 크기로 자리를 미리 잡고 화면 폭에 맞춤
-                <Image
+                <MediaImage
                   src={src}
                   width={width ?? 0}
                   height={height ?? 0}

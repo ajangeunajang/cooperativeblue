@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import LazyVideo from "./lazyVideo";
+import MediaImage from "./mediaImage";
 import { ARROW_TEXT, FIT_BOX, MULTIPLY, fitMedia, mediaLook } from "./media";
 import { useSlides } from "./useSlides";
 
@@ -97,7 +97,7 @@ export default function ProjectCarousel({ media, title }) {
                 {m.type === "video" ? (
                   <LazyVideo src={m.url} poster={m.poster} active={index === current} className={mediaClass} />
                 ) : (
-                  <Image
+                  <MediaImage
                     src={m.url}
                     width={m.width}
                     height={m.height}

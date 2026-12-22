@@ -48,6 +48,19 @@ input:-webkit-autofill:focus {
   }
 }
 
+/* 사진·영상 스켈레톤: 받는 동안 자리를 옅은 파란색으로, 천천히 밝아졌다 어두워짐
+   투명도가 아니라 배경색만 바꿔서, 먼저 도착한 사진은 깜빡이지 않음 */
+.skeleton {
+  background-color: rgb(0 56 108 / 0.06);
+  animation: skeleton 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes skeleton {
+  to {
+    background-color: rgb(0 56 108 / 0.14);
+  }
+}
+
 /* 프로젝트 상세 페이지: 아래에서 시트처럼 올라오며 열림 */
 .sheet-up {
   animation: sheet-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
@@ -97,6 +110,10 @@ input:-webkit-autofill:focus {
   .sheet-up,
   .sheet-down {
     animation-duration: 1ms;
+  }
+
+  .skeleton {
+    animation: none;
   }
 }
 
