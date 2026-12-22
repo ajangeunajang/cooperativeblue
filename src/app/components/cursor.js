@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 // 사진의 이전/다음 영역(.cursor-arrow-left/right) 위에서는 십자 선이 길이 그대로 45도 돌아 < / > 가 됨
 // 링크·버튼처럼 누를 수 있는 것 위에서는 십자 선이 160% 길이로 늘어남
 // 색은 반전(흰색 + difference) → 밝은 배경에선 진하게, 사진 위에선 사진 색이 뒤집혀 어디서든 보임
-// 단, 누를 수 있는 사진·영상(Works 썸네일 등) 위에서는 반전 없이 흰색
+// 단, 누를 수 있는 사진·영상(Works 썸네일 등)과 .cursor-white(상세 이전/다음 프로젝트) 위에서는 반전 없이 흰색
 // 화살표일 때는 아래에 Prev / Next 글자 (글자도 반전)
 // 누를 수 있는 것을 클릭하면 십자가 90도 돎 (십자는 90도 돌아도 같은 모양이라 그대로 이어짐)
 // 마우스가 있는 기기에서만 켜짐 (터치 기기·JS가 꺼진 경우엔 기본 커서)
@@ -48,7 +48,7 @@ function stateFor(target) {
   if (target.closest(".cursor-arrow-left")) return "left";
   if (target.closest(".cursor-arrow-right")) return "right";
   const clickable = target.closest("a[href], button, label, summary, [role='button'], .cursor-pointer");
-  if (clickable) return target.closest("img, video") ? "media" : "link";
+  if (clickable) return target.closest("img, video, .cursor-white") ? "media" : "link";
   return "cross";
 }
 
