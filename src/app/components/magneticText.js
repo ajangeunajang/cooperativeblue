@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-// PC 메뉴 글자: 커서가 가까이 오면 커서 쪽으로 끌려오고, 멀어지면 제자리로 (세로선은 그대로)
-// 마우스가 있는 기기에서만, '동작 줄이기'를 켠 기기에서는 안 움직임
+// PC 메뉴 글자·배경색 토글: 커서가 가까이 오면 커서 쪽으로 끌려오고, 멀어지면 제자리로 (세로선은 그대로)
+// PC 폭(lg)에서 마우스가 있는 기기에서만, '동작 줄이기'를 켠 기기에서는 안 움직임
 const RADIUS = 40; // px, 글자 둘레에서 이 거리 안에 들어오면 끌리기 시작
 const PULL = 0.6; // 글자 가운데에서 커서까지 거리 중 따라가는 비율
 const MAX_X = 16; // px, 최대로 움직이는 거리
@@ -17,7 +17,9 @@ export default function MagneticText({ children }) {
   const text = useRef(null);
 
   useEffect(() => {
-    const media = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const media = window.matchMedia(
+      "(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+    );
     const reset = () => {
       if (text.current) text.current.style.transform = "";
     };
@@ -25,7 +27,7 @@ export default function MagneticText({ children }) {
     const onMove = (e) => {
       if (!media.matches || e.pointerType === "touch") return reset();
       const { left, right, top, bottom, width, height } = box.current.getBoundingClientRect();
-      if (!width) return; // 모바일 폭에서는 메뉴가 숨겨져 있음
+      if (!width) return; // 숨겨진 모바일 메뉴의 토글
       const distance = Math.hypot(
         Math.max(left - e.clientX, 0, e.clientX - right),
         Math.max(top - e.clientY, 0, e.clientY - bottom)
@@ -48,8 +50,8 @@ export default function MagneticText({ children }) {
   }, []);
 
   return (
-    <span ref={box} className="inline-block">
-      <span ref={text} className="inline-block transition-transform duration-300 ease-out">
+    <span ref={box} className="inline-flex">
+      <span ref={text} className="transition-transform duration-300 ease-out">
         {children}
       </span>
     </span>
