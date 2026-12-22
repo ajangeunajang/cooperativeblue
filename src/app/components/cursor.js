@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 // 마우스를 따라다니는 1px 십자 커서
 // 사진의 이전/다음 영역(.cursor-arrow-left/right) 위에서는 십자 선이 길이 그대로 45도 돌아 < / > 가 됨
-// 링크·버튼처럼 누를 수 있는 것 위에서는 십자 선이 160% 길이로 늘어남
+// 십자는 평소 15px, 링크·버튼처럼 누를 수 있는 것 위에서는 32px로 늘어남 (LENGTH × scale)
 // 색은 반전(흰색 + difference) → 밝은 배경에선 진하게, 사진 위에선 사진 색이 뒤집혀 어디서든 보임
 // 단, 누를 수 있는 사진·영상(Works 썸네일 등)과 .cursor-white(상세 이전/다음 프로젝트) 위에서는 반전 없이 흰색
 // 화살표일 때는 아래에 Prev / Next 글자 (글자도 반전)
@@ -21,7 +21,7 @@ const H = (LENGTH / 2) * Math.SQRT1_2; // 45도로 기운 선의 절반이 가�
 // left(<):  두 선이 반시계 방향으로 45도 돌아 왼쪽 한 점에서 만남
 const BLUE = "#00386C";
 const STATES = {
-  cross: { lines: [[0, 0, 0], [0, 0, 90]], scale: 1, color: "#ffffff", invert: true },
+  cross: { lines: [[0, 0, 0], [0, 0, 90]], scale: 0.75, color: "#ffffff", invert: true },
   link: { lines: [[0, 0, 0], [0, 0, 90]], scale: 1.6, color: "#ffffff", invert: true },
   media: { lines: [[0, 0, 0], [0, 0, 90]], scale: 1.6, color: "#ffffff", invert: false },
   right: { lines: [[0, -H, 45], [0, H, 135]], scale: 1, color: "#ffffff", invert: true },
