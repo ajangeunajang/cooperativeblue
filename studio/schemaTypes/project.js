@@ -82,14 +82,14 @@ export const project = defineType({
     defineField({
       name: "descriptionKo",
       title: "Description (KO)",
-      description: "복사해서 쓰기: «전시·공연 제목»  〈작품 제목〉  ‘강조’  “인용”",
+      description: "국립현대무용단 지역상생프로젝트 «코레오커넥션 2026»을 위한 키비주얼 및 공연 아이덴티티 디자인을 진행했습니다.  «» 〈〉 ‘’ “”",
       type: "text",
       rows: 4,
     }),
     defineField({
       name: "descriptionEn",
       title: "Description (EN)",
-      description: "복사해서 쓰기: «Exhibition»  〈Work〉  ‘emphasis’  “quote”  it’s",
+      description: "We designed the key visual and performance identity for «Choreo Connection 2026», a regional partnership project by the Korea National Contemporary Dance Company.  «» 〈〉 ‘’ “”",
       type: "text",
       rows: 4,
     }),
