@@ -53,7 +53,7 @@ export default function NavMobile() {
       <li className="fixed bottom-0 pointer-events-auto right-0 pr-4 z-4">
         <Link href='/works' className="pl-8 border-l border-current">Works</Link>
         {/* Works 세로선 왼쪽 (손가락으로 누르기 쉽게 위로 넓게) */}
-        <ThemeToggle className="absolute right-full bottom-0 w-10 h-10 pt-[calc(2.5rem-1lh)]" />
+        <ThemeToggle className="absolute right-full mr-6 bottom-0 w-10 h-10 pt-[calc(2.5rem-1lh)]" />
       </li>
       </ol>
     </>
