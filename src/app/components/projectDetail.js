@@ -4,6 +4,7 @@ import BackToWorks from "./backToWorks";
 import Footer from "./footer";
 import { DirectionLink } from "./pageDirection";
 import ProjectCarousel from "./projectCarousel";
+import TightPunctuation from "./tightPunctuation";
 
 // https://www.example.com/path → example.com/path
 function displayHost(url) {
@@ -58,8 +59,8 @@ export default function ProjectDetail({ project, prev, next, inSheet = false }) 
         {/* 설명: 하나도 없으면 빈 여백이 생기지 않게 상자째 생략 */}
         {(project.descriptionKo || project.descriptionEn || project.link) && (
           <div className="order-3 mt-10 lg:mt-0">
-            {project.descriptionKo && <p className="mb-4 whitespace-pre-line">{project.descriptionKo}</p>}
-            {project.descriptionEn && <p className="mb-4 whitespace-pre-line">{project.descriptionEn}</p>}
+            {project.descriptionKo && <p className="mb-4 whitespace-pre-line"><TightPunctuation>{project.descriptionKo}</TightPunctuation></p>}
+            {project.descriptionEn && <p className="mb-4 whitespace-pre-line"><TightPunctuation>{project.descriptionEn}</TightPunctuation></p>}
             {/* 웹사이트 링크: 설명 아래, 새 탭에서 열림, 주소는 도메인만 보여줌 */}
             {project.link && (
               <p className="mb-4">
