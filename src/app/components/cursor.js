@@ -92,11 +92,18 @@ export default function Cursor() {
       if (isCross(stateFor(e.target)) && stateFor(e.target) !== "cross") setAngles((prev) => prev.map((angle) => angle + 90));
     };
 
+    // 링크를 누른 채 커서가 몇 px만 움직여도 브라우저가 '링크 끌기'로 여겨 클릭이 안 되는 것을 막음
+    const onDragStart = (e) => {
+      if (e.target instanceof Element && e.target.closest("a[href]")) e.preventDefault();
+    };
+
+    window.addEventListener("dragstart", onDragStart);
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerover", onOver);
     document.addEventListener("pointerleave", onLeave);
     window.addEventListener("pointerdown", onDown);
     return () => {
+      window.removeEventListener("dragstart", onDragStart);
       window.removeEventListener("pointerdown", onDown);
       root.classList.remove("custom-cursor");
       window.removeEventListener("pointermove", onMove);
