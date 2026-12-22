@@ -14,7 +14,7 @@ export default function AboutPage() {
         <br />
         based in Seoul and Daejeon, KR
       </p>
-      <div className="mt-[1lh]">
+      <div className="ml-[2em]">
         <CopyEmail />
         <Link href="https://www.instagram.com/cooperativeblue/">
           <span className="font-[Inter]">↗</span> instagram
