@@ -38,6 +38,12 @@ export const metadata = {
       },
     ],
   },
+  // icon.svg: 밝은 탭에선 남색, 브라우저 다크 모드의 어두운 탭에선 밝은 블루
+  // sizes "any"여야 favicon.ico(SVG를 못 쓰는 브라우저용)보다 먼저 쓰임
+  icons: {
+    icon: { url: "/icon.svg?v=1", type: "image/svg+xml", sizes: "any" },
+    apple: { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+  },
 };
 
 // 저장해 둔 어두운 배경을 화면이 그려지기 전에 적용 (밝은 배경이 번쩍이지 않게)
