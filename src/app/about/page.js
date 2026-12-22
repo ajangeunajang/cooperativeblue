@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-dvh flex flex-col px-4 pt-16 lg:pt-20 pb-16 lg:pb-4 text-[0.8rem]">
+    <main className="min-h-dvh px-4 pt-16 lg:pt-20 pb-16 lg:pb-4 text-[0.8rem]">
       <p>
         Graphic + Web + Design
         <br />
@@ -20,8 +20,7 @@ export default function AboutPage() {
           <span className="font-[Inter]">↗</span> instagram
         </Link>
       </div>
-
-      <Footer inline className="mt-auto pt-10" />
+      <Footer inline />
     </main>
   );
 }
