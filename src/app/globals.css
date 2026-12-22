@@ -15,9 +15,9 @@
 /* 메뉴의 해 모양 버튼(themeToggle.js)으로 켠 어두운 배경 */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: 23 23 23; /* #171717 */
-  --ink: 206 219 232; /* #CEDBE8, 흰색에 가까운 블루 */
-  --ink-invert: 229 242 255;
+  --paper: 34 34 34; /* #222222 */
+  --ink: 198 210 221; /* #C6D2DD, 흰색에 가까운 블루 */
+  --ink-invert: 232 244 255;
   --skeleton: 255 255 255;
 }
 
