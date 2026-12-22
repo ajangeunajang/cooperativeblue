@@ -16,7 +16,7 @@ export default function AboutPage() {
       </p>
       <div className="mt-[1lh]">
         <CopyEmail />
-        <Link href="https://www.instagram.com/ajangeunajang/">
+        <Link href="https://www.instagram.com/cooperativeblue/">
           <span className="font-[Inter]">↗</span> instagram
         </Link>
       </div>
