@@ -33,7 +33,9 @@ const QUERY = `*[_type == "project" && defined(slug.current)] | order(orderRank)
   "media": media[] {
     "type": _type,
     "url": select(_type == "video" => file.asset->url, asset->url),
+    "name": select(_type == "video" => file.asset->originalFilename, asset->originalFilename),
     "poster": poster.asset->url,
+    "posterName": poster.asset->originalFilename,
     // 레이아웃이 이미지 로딩 전에도 자리를 잡도록 원본 크기 (영상은 포스터 크기)
     "width": select(_type == "video" => poster.asset->metadata.dimensions.width, asset->metadata.dimensions.width),
     "height": select(_type == "video" => poster.asset->metadata.dimensions.height, asset->metadata.dimensions.height),
@@ -46,6 +48,13 @@ const QUERY = `*[_type == "project" && defined(slug.current)] | order(orderRank)
   }
 }`;
 
+// Sanity 주소 끝에 파일명을 붙임 (.../해시.jpg/파일명.jpg): 저장할 때 이 이름으로, 검색 엔진도 읽을 수 있음
+// Sanity CDN은 뒤에 붙은 이름을 무시하고 같은 파일을 줌
+const withName = (url, name) =>
+  url && name
+    ? `${url}/${encodeURIComponent(name.normalize("NFC").replace(/[/\\]/g, "-")).replace(/[()'*!]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)}`
+    : url;
+
 export async function getProjects() {
   // Sanity CDN(apicdn)은 수정 후에도 예전 응답을 한동안 줄 수 있어 실시간 API 사용
   // (Next가 60초 캐시하므로 요청은 많아야 1분에 한 번)
@@ -56,7 +65,15 @@ export async function getProjects() {
   // 미디어가 없는 프로젝트는 화면에 낼 수 없으니 제외, 슬러그 앞뒤 공백 정리
   return result
     .filter((project) => project.media?.length)
-    .map((project) => ({ ...project, slug: project.slug.trim() }));
+    .map((project) => ({
+      ...project,
+      slug: project.slug.trim(),
+      media: project.media.map(({ name, posterName, ...m }) => ({
+        ...m,
+        url: withName(m.url, name),
+        poster: withName(m.poster, posterName),
+      })),
+    }));
 }
 
 // 상세 페이지용: 해당 프로젝트와 앞뒤 프로젝트
