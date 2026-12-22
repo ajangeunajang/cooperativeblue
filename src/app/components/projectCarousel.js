@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import LazyVideo from "./lazyVideo";
-import { FIT_BOX, MULTIPLY, fitMedia, mediaLook } from "./media";
+import { ARROW_TEXT, FIT_BOX, MULTIPLY, fitMedia, mediaLook } from "./media";
 import { useSlides } from "./useSlides";
 
 // 상세 페이지 미디어 캐러셀: 왼쪽 절반 클릭 = 이전, 오른쪽 절반 = 다음 (키보드 ←/→도 가능)
@@ -131,13 +131,17 @@ export default function ProjectCarousel({ media, title }) {
             <button
               onClick={() => go(-1)}
               aria-label="Previous image"
-              className="cursor-arrow-left absolute left-0 top-0 w-1/2 h-full z-10"
-            />
+              className={`cursor-arrow-left absolute left-0 top-0 w-1/2 h-full z-10 ${ARROW_TEXT} justify-start`}
+            >
+              <span className="lg:hidden">Prev</span>
+            </button>
             <button
               onClick={() => go(1)}
               aria-label="Next image"
-              className="cursor-arrow-right absolute right-0 top-0 w-1/2 h-full z-10"
-            />
+              className={`cursor-arrow-right absolute right-0 top-0 w-1/2 h-full z-10 ${ARROW_TEXT} justify-end`}
+            >
+              <span className="lg:hidden">Next</span>
+            </button>
           </>
         )}
       </div>
