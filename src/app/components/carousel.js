@@ -111,7 +111,7 @@ function CarouselPage({ id, media, title, goRefs }) {
               src={m.url}
               width={m.width}
               height={m.height}
-              sizes={m.small ? "75vw" : "100vw"}
+              sizes={m.small ? "80vw" : "100vw"}
               alt={`${title} ${index + 1}`}
             />
           )}
@@ -150,7 +150,7 @@ const mediaClass = (m) => {
   return m.width && m.height ? `w-full h-full ${mediaLook(m)}` : fit.className;
 };
 
-// 한 장의 자리: 기본은 화면 가득(데스크톱은 위쪽, 모바일은 세로 가운데), 'small'은 로고에 가려지지 않게 75% 크기로 가운데
+// 한 장의 자리: 기본은 화면 가득(데스크톱은 위쪽, 모바일은 세로 가운데), 'small'은 로고에 가려지지 않게 80% 크기로 가운데
 // 여러 장이면 아래에 번호 자리를 남김 (모바일은 하단 메뉴까지 pb-16). 안쪽 상자는 미디어 크기 → 번호를 미디어 바로 아래에 둘 수 있음
 function Frame({ m, count, className = "", children, ...props }) {
   const { small } = m;
@@ -165,7 +165,7 @@ function Frame({ m, count, className = "", children, ...props }) {
     >
       <div
         style={FIT_BOX}
-        className={`flex justify-center ${small ? "w-3/4 h-3/4 items-center" : "w-full h-full items-center lg:items-start"}`}
+        className={`flex justify-center ${small ? "w-4/5 h-4/5 items-center" : "w-full h-full items-center lg:items-start"}`}
       >
         <div className={`relative ${sized ? "" : "w-full h-full"}`} style={sized ? fit.style : undefined}>
           {children}

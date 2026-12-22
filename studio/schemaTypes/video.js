@@ -26,7 +26,7 @@ export const video = defineType({
     defineField({ name: "shadow", title: "그림자", description: "아주 은은한 그림자", type: "boolean", initialValue: false }),
     defineField({ name: "shadowStrong", title: "그림자 (Strong)", description: "더 넓고 진한 그림자: 배경과 비슷한 밝은 이미지 구분용", type: "boolean", initialValue: false }),
     defineField({ name: "multiply", title: "Multiply", description: "곱하기 효과: 흰 부분이 배경색에 섞임", type: "boolean", initialValue: false }),
-    defineField({ name: "small", title: "메인에서 75%로 작게", description: "로고에 가려지지 않게 메인에서만 작게, 가운데에", type: "boolean", initialValue: false }),
+    defineField({ name: "small", title: "메인에서 80%로 작게", description: "로고에 가려지지 않게 메인에서만 작게, 가운데에", type: "boolean", initialValue: false }),
   ],
   preview: {
     select: { poster: "poster", filename: "file.asset.originalFilename", featured: "featured" },
