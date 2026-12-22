@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { ContactButton, ContactPanel } from "./contact";
+import MagneticText from "./magneticText";
 import ThemeToggle from "./themeToggle";
+
+// after: 글자보다 조금 아래·오른쪽을 눌러도 되게 넓힌 투명 영역 (글자 높이는 18px뿐)
+const ITEM =
+  "inline-block pl-10 border-l border-ink relative after:absolute after:left-0 after:-right-4 after:top-0 after:h-9";
 
 export default function Nav() {
   return (
@@ -10,10 +15,10 @@ export default function Nav() {
           <ContactButton />
         </li>
         <li className="fixed top-0 left-[20%]">
-          <Link href="/about" className="inline-block pl-10 border-l border-ink">About</Link>
+          <Link href="/about" className={ITEM}><MagneticText>About</MagneticText></Link>
         </li>
         <li className="fixed top-0 right-4">
-          <Link href='/works' className="inline-block pl-10 border-l border-ink">Works</Link>
+          <Link href='/works' className={ITEM}><MagneticText>Works</MagneticText></Link>
           {/* Works 세로선 왼쪽 */}
           <ThemeToggle className="absolute right-full mr-10 top-0 w-10 h-full" />
         </li>

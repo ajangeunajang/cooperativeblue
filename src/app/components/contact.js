@@ -2,14 +2,15 @@
 
 import ContactForm from "./contactForm";
 import { useInquiry } from "./inquiry";
+import MagneticText from "./magneticText";
 
 // 열면 주소가 /inquiry로 바뀜 (모바일 Contact와 같은 주소)
 export function ContactButton() {
   const { toggle } = useInquiry();
 
   return (
-    <button onClick={toggle} className="pointer-events-auto inline-block pl-10 border-l border-ink focus:outline-none">
-      Contact
+    <button onClick={toggle} className="pointer-events-auto inline-block pl-10 border-l border-ink focus:outline-none relative after:absolute after:left-0 after:-right-4 after:top-0 after:h-9">
+      <MagneticText>Contact</MagneticText>
     </button>
   );
 }
