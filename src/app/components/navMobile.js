@@ -5,6 +5,7 @@ import Link from "next/link";
 import CopyEmail from "./copyEmail";
 import ContactForm from "./contactForm";
 import { CloseIcon } from "./backToWorks";
+import { INVERT_BLUE } from "./media";
 import { useInquiry } from "./inquiry";
 
 export default function NavMobile() {
@@ -46,12 +47,12 @@ export default function NavMobile() {
         </button>
       </div>
 
-      {/* 아래 메뉴: 커서처럼 흰색 + 반전(difference)이라 이미지 위에서도 보임 */}
-      <ol className="lg:hidden w-screen h-screen fixed z-20 pointer-events-none text-[0.8rem] text-white mix-blend-difference">
+      {/* 아래 메뉴: 반전(difference)이라 배경 위에선 파란색, 이미지 위에서도 보임 */}
+      <ol className={`lg:hidden w-screen h-screen fixed z-20 pointer-events-none text-[0.8rem] ${INVERT_BLUE}`}>
       <li className="fixed bottom-0 pointer-events-auto pl-4 z-20">
         <button
           onClick={() => (inquiry.isOpen ? closeContact() : inquiry.open())}
-          className="z-2 pl-8 border-l border-white focus:outline-none"
+          className="z-2 pl-8 border-l border-current focus:outline-none"
         >
           Contact
         </button>
@@ -74,13 +75,13 @@ export default function NavMobile() {
         )}
         <button
           onClick={() => toggleContent("about")}
-          className="pl-8 border-l border-white focus:outline-none"
+          className="pl-8 border-l border-current focus:outline-none"
         >
           About
         </button>
       </li>
       <li className="fixed bottom-0 pointer-events-auto right-0 pr-4 z-4">
-        <Link href='/works' className="pl-8 border-l border-white">Works</Link>
+        <Link href='/works' className="pl-8 border-l border-current">Works</Link>
       </li>
       </ol>
     </>

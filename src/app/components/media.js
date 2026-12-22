@@ -32,6 +32,9 @@ export function fitMedia({ width, height, rounded, shadow, shadowStrong, multipl
 // fitMedia를 쓰는 미디어를 감싸는 상자
 export const FIT_BOX = { containerType: "size" };
 
-// 모바일: 좌우 누르는 영역에 Prev / Next 글자 (PC는 커서가 대신 보여줌)
-// 흰색 + difference → 밝은 배경에선 진하게, 이미지 위에선 이미지 색이 뒤집혀 보임
-export const ARROW_TEXT = "flex items-center text-[0.8rem] text-white mix-blend-difference lg:mix-blend-normal";
+// 반전 글자 (모바일 Prev / Next, 하단 메뉴 공통)
+// #E9B17D = 배경 #e9e9e9 - 파란색 #00386C → difference로 겹치면 배경 위에서 정확히 사이트 파란색, 이미지 위에선 이미지에 따라 바뀜
+export const INVERT_BLUE = "text-[#E9B17D] mix-blend-difference";
+
+// 모바일 상세: 좌우 누르는 영역에 Prev / Next 글자 (PC는 커서가 대신 보여줌)
+export const ARROW_TEXT = `flex items-center text-[0.8rem] ${INVERT_BLUE} lg:mix-blend-normal`;
