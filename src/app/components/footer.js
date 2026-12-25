@@ -44,9 +44,11 @@ export default function Footer({ className = "", inline = false, twoLines = fals
   }, [footerVisible]);
 
   return (
+    // 메인: 캐러셀(100vh) 바로 아래에 둠. 100%는 아이폰 주소창이 보일 때 100vh보다 짧아서 캐러셀과 겹침
+    // 모바일은 아래 메뉴에 가려지지 않게 아래 여백을 넉넉히 (다른 페이지와 같은 간격)
     <footer
       ref={footerRef}
-      className={`${className} ${inline ? "" : "absolute top-[100%] left-0 p-4"} text-[0.8rem] w-full`}
+      className={`${className} ${inline ? "" : "absolute top-[100vh] left-0 p-4 pb-16 lg:pb-4"} text-[0.8rem] w-full`}
     >
       © 2023 Cooperative Blue. {twoLines && <br className="hidden lg:inline" />}
       All rights reserved.
