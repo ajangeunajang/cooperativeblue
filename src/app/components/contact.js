@@ -22,7 +22,7 @@ export function ContactPanel() {
 
   return (
     <div className={`pointer-events-none ${open ? "" : "hidden"}`}>
-      <ContactForm draggable open={open} onClose={close} className="w-72 p-3 bg-paper/50 backdrop-blur-md" />
+      <ContactForm draggable open={open} onClose={close} className="w-72 p-3 bg-panel/50 backdrop-blur-md" />
     </div>
   );
 }

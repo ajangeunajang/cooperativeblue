@@ -10,6 +10,7 @@ export default {
       colors: {
         // globals.css의 사이트 색 (밝은·어두운 배경에 따라 바뀜)
         paper: "rgb(var(--paper) / <alpha-value>)",
+        panel: "rgb(var(--panel) / <alpha-value>)",
         ink: "rgb(var(--ink) / <alpha-value>)",
         "ink-invert": "rgb(var(--ink-invert) / <alpha-value>)",
       },
